@@ -1,0 +1,253 @@
+sample_id,title,sex,age,histology,grade_raw,mib1,recurrence_years,location,survival_years,reference_tissue,grade,grade_binary,recurrence_event,implausible_time,recurrence_event_plausible,time_years,time_days
+GSM404770,Typical meningioma NCH_q_304,F,41,Tipic,Grade I,1.6,0,Posterior fossa,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM404771,Typical meningioma NCH_q_348,F,30,Tipic,Grade I,1.1,12,Convexity,13,Normal meningal tissue,1,0,1,False,1,12,4383.0
+GSM404772,Typical meningioma NCH_q_387,F,28,Tipic,Grade I,1.0,0,Falx,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM404773,Typical meningioma NCH_q_365,F,57,Tipic,Grade I,0.5,0,Sphenoid wing,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404774,Typical meningioma NCH_q_397,F,48,Tipic,Grade I,1.2,0,Falx,7,Normal meningal tissue,1,0,0,False,0,7,2556.75
+GSM404775,Typical meningioma NCH_q_297,F,55,Tipic,Grade I,0.4,0,Supresellar,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM404776,Typical meningioma NCH_q_396,M,35,Tipic,Grade I,0.1,0,Sphenoid wing,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM404777,Typical meningioma NCH_q_261,F,20,Tipic,Grade I,0.2,12,Falx,14,Normal meningal tissue,1,0,1,False,1,12,4383.0
+GSM404778,Typical meningioma NCH_q_324,M,25,Tipic,Grade I,0.9,0,Parasagittal,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM404779,Typical meningioma NCH_q_424,F,41,Tipic,Grade I,0.7,0,Parasagittal,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM404780,Typical meningioma NCH_q_322,M,63,Tipic,Grade I,0.4,0,Falx,5,Normal meningal tissue,1,0,0,False,0,5,1826.25
+GSM404781,Typical meningioma NCH_q_431,F,44,Tipic,Grade I,0.2,0,Parasagittal,8,Normal meningal tissue,1,0,0,False,0,8,2922.0
+GSM404782,Typical meningioma NCH_q_343,F,43,Tipic,Grade I,0.4,0,Parasagittal,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404783,Typical meningioma NCH_q_335,F,30,Tipic,Grade I,0.3,14,Sphenoid wing,15,Normal meningal tissue,1,0,1,False,1,14,5113.5
+GSM404784,Typical meningioma NCH_q_379,F,49,Tipic,Grade I,0.2,0,Posterior fossa,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404785,Typical meningioma NCH_q_408,F,53,Tipic,Grade I,1.8,0,Parasagittal,8,Normal meningal tissue,1,0,0,False,0,8,2922.0
+GSM404786,Typical meningioma NCH_q_420,M,30,Tipic,Grade I,0.5,0,Olfactory groove,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404787,Typical meningioma NCH_q_389,F,57,Tipic,Grade I,1.9,6,Parasagittal,7,Normal meningal tissue,1,0,1,False,1,6,2191.5
+GSM404788,Typical meningioma NCH_q_349,F,48,Tipic,Grade I,1.3,0,Sphenoid wing,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM404789,Typical meningioma NCH_q_352,F,34,Tipic,Grade I,1.8,0,Olfactory groove,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM404790,Typical meningioma NCH_q_350,F,34,Tipic,Grade I,0.2,10,Convexity,12,Normal meningal tissue,1,0,1,False,1,10,3652.5
+GSM404791,Typical meningioma NCH_q_337,F,64,Tipic,Grade I,0.2,0,Sphenoid wing,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM404792,Typical meningioma NCH_q_375,F,42,Tipic,Grade I,0.7,0,Sphenoid wing,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM404793,Typical meningioma NCH_q_357,M,53,Tipic,Grade I,0.9,0,Intraventricular,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM404794,Typical meningioma NCH_q_306,F,55,Tipic,Grade I,1.6,0,Convexity,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM404795,Typical meningioma NCH_q_334,F,50,Tipic,Grade I,1.3,0,Falx,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM404796,Typical meningioma NCH_q_388,M,59,Tipic,Grade I,0.5,0,Supresellar,6,Normal meningal tissue,1,0,0,False,0,6,2191.5
+GSM404797,Typical meningioma NCH_q_360,F,36,Tipic,Grade I,0.1,0,Posterior fossa,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM404798,Typical meningioma NCH_q_422,F,47,Tipic,Grade I,0.3,0,Posterior fossa,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM404799,Typical meningioma NCH_q_377,F,62,Tipic,Grade I,1.1,0,Parasagittal,5,Normal meningal tissue,1,0,0,False,0,5,1826.25
+GSM404800,Typical meningioma NCH_q_395,F,41,Tipic,Grade I,0.9,0,Parasagittal,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM404801,Typical meningioma NCH_q_330,M,20,Tipic,Grade I,0.1,0,optic nerve,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM404802,Typical meningioma NCH_q_432,F,40,Tipic,Grade I,0.3,9,Convexity,10,Normal meningal tissue,1,0,1,False,1,9,3287.25
+GSM404803,Typical meningioma NCH_q_401,M,52,Tipic,Grade I,1.3,0,Convexity,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM404804,Typical meningioma NCH_q_368,F,64,Tipic,Grade I,2.0,0,Convexity,7,Normal meningal tissue,1,0,0,False,0,7,2556.75
+GSM404805,Typical meningioma NCH_q_390,F,59,Atipic,Grade II,3.9,0,Sphenoid wing,9,Normal meningal tissue,2,1,0,False,0,9,3287.25
+GSM404806,Typical meningioma NCH_q_435,F,59,Atipic,Grade II,4.1,0,Posterior fossa,9,Normal meningal tissue,2,1,0,False,0,9,3287.25
+GSM404807,Typical meningioma NCH_q_392,F,48,Atipic,Grade II,3.7,0,Convexity,12,Normal meningal tissue,2,1,0,False,0,12,4383.0
+GSM404808,Typical meningioma NCH_q_269,M,50,Atipic,Grade II,3.8,0,Olfactory groove,13,Normal meningal tissue,2,1,0,False,0,13,4748.25
+GSM404809,Typical meningioma NCH_q_426,F,41,Atipic,Grade II,4.2,0,Supresellar,14,Normal meningal tissue,2,1,0,False,0,14,5113.5
+GSM404810,Typical meningioma NCH_q_351,F,58,Atipic,Grade II,4.3,0,Olfactory groove,10,Normal meningal tissue,2,1,0,False,0,10,3652.5
+GSM404811,Atypical meningioma NCH_q_376,F,51,Atipic,Grade II,5.8,3,clivius,9,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM404812,Atypical meningioma NCH_q_367,F,55,Atipic,Grade II,6.0,1,Parasagittal,11,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM404813,Atypical meningioma NCH_q_380,F,62,Atipic,Grade II,8.7,2,Supresellar,7,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM404814,Atypical meningioma NCH_q_339,F,51,Atipic,Grade II,8.5,4,Olfactory groove,7,Normal meningal tissue,2,1,1,False,1,4,1461.0
+GSM404815,Atypical meningioma NCH_q_355,F,61,Atipic,Grade II,4.1,1,Posterior fossa,6,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM404816,Atypical meningioma NCH_q_333,M,67,Atipic,Grade II,8.7,6,Convexity,4,Normal meningal tissue,2,1,1,True,0,6,2191.5
+GSM404817,Atypical meningioma NCH_q_409,F,49,Atipic,Grade II,5.2,1,Sphenoid wing,7,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM404818,Atypical meningioma NCH_q_332,F,39,Atipic,Grade II,4.4,1,Sphenoid wing,9,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM404819,Atypical meningioma NCH_q_359,F,56,Atipic,Grade II,6.2,3,Supresellar,5,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM404820,Atypical meningioma NCH_q_353,F,49,Atipic,Grade II,6.7,3,Convexity,5,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM404821,Atypical meningioma NCH_q_309,F,69,Atipic,Grade II,7.1,2,Falx,7,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM404822,Atypical meningioma NCH_q_338,M,55,Atipic,Grade II,3.5,2,Falx,9,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM404823,Atypical meningioma NCH_q_445,F,32,Atipic,Grade II,7.8,2,Posterior fossa,8,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM404824,Anaplastic meningioma NCH_q_364,F,49,Atipic,Grade II,11.3,49,Falx,4,Normal meningal tissue,2,1,1,True,0,49,17897.25
+GSM404825,Anaplastic meningioma NCH_q_394,F,48,Atipic,Grade II,8.9,48,Sphenoid wing,4,Normal meningal tissue,2,1,1,True,0,48,17532.0
+GSM404826,Anaplastic meningioma NCH_q_336,M,45,Atipic,Grade II,10.1,45,Sphenoid wing,5,Normal meningal tissue,2,1,1,True,0,45,16436.25
+GSM404827,Anaplastic meningioma NCH_q_391,F,45,Anaplastic,Grade III,9.4,45,Convexity,6,Normal meningal tissue,3,1,1,True,0,45,16436.25
+GSM404828,Anaplastic meningioma NCH_q_378,F,58,Anaplastic,Grade III,12.1,58,Supresellar,2,Normal meningal tissue,3,1,1,True,0,58,21184.5
+GSM404829,Anaplastic meningioma NCH_q_434,M,60,Anaplastic,Grade III,18.6,60,Convexity,5,Normal meningal tissue,3,1,1,True,0,60,21915.0
+GSM404830,Anaplastic meningioma NCH_q_362,F,63,Anaplastic,Grade III,10.5,63,Supresellar,1,Normal meningal tissue,3,1,1,True,0,63,23010.75
+GSM404831,Anaplastic meningioma NCH_q_399,F,43,Anaplastic,Grade III,23.3,43,Sphenoid wing,5,Normal meningal tissue,3,1,1,True,0,43,15705.75
+GSM404832,Anaplastic meningioma NCH_q_428,F,54,Anaplastic,Grade III,18.9,54,Falx,6,Normal meningal tissue,3,1,1,True,0,54,19723.5
+GSM404955,Typical meningioma NCH_q_521,F,30,Tipic,Grade I,1.7,0,Convexity,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404956,Typical meningioma NCH_q_565,F,20,Tipic,Grade I,4.1,0,Falx,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM404957,Typical meningioma NCH_q_604,F,32,Tipic,Grade I,0.3,0,Parasagittal,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404958,Typical meningioma NCH_q_582,M,63,Tipic,Grade I,3.2,0,Convexity,8,Normal meningal tissue,1,0,0,False,0,8,2922.0
+GSM404959,Typical meningioma NCH_q_614,F,34,Tipic,Grade I,2.9,11,Falx,11,Normal meningal tissue,1,0,1,False,1,11,4017.75
+GSM404960,Typical meningioma NCH_q_514,F,38,Tipic,Grade I,2.9,0,Intraventricular,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404961,Typical meningioma NCH_q_613,M,43,Tipic,Grade I,3.4,0,Olfactory groove,8,Normal meningal tissue,1,0,0,False,0,8,2922.0
+GSM404962,Typical meningioma NCH_q_478,F,38,Tipic,Grade I,3.9,0,Falx,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM404963,Typical meningioma NCH_q_541,M,24,Tipic,Grade I,1.6,0,Convexity,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404964,Typical meningioma NCH_q_641,F,28,Tipic,Grade I,0.9,0,Sphenoid wing,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM404965,Typical meningioma NCH_q_539,F,21,Tipic,Grade I,3.9,0,Supresellar,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404966,Typical meningioma NCH_q_648,F,58,Tipic,Grade I,2.5,0,Olfactory groove,4,Normal meningal tissue,1,0,0,False,0,4,1461.0
+GSM404967,Typical meningioma NCH_q_560,F,57,Tipic,Grade I,3.7,0,Posterior fossa,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM404968,Typical meningioma NCH_q_552,F,36,Tipic,Grade I,1.9,0,Supresellar,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404969,Typical meningioma NCH_q_596,M,42,Tipic,Grade I,0.5,0,Supresellar,7,Normal meningal tissue,1,0,0,False,0,7,2556.75
+GSM404970,Typical meningioma NCH_q_625,F,22,Tipic,Grade I,2.5,12,Convexity,13,Normal meningal tissue,1,0,1,False,1,12,4383.0
+GSM404971,Typical meningioma NCH_q_637,F,19,Tipic,Grade I,0.4,0,Olfactory groove,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM404972,Typical meningioma NCH_q_606,F,54,Tipic,Grade I,2.1,0,Sphenoid wing,6,Normal meningal tissue,1,0,0,False,0,6,2191.5
+GSM404973,Typical meningioma NCH_q_566,M,49,Tipic,Grade I,3.4,0,Supresellar,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM404974,Typical meningioma NCH_q_569,F,53,Tipic,Grade I,3.7,5,Sphenoid wing,8,Normal meningal tissue,1,0,1,False,1,5,1826.25
+GSM404975,Typical meningioma NCH_q_567,M,52,Tipic,Grade I,2.5,0,Convexity,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404976,Typical meningioma NCH_q_554,F,45,Tipic,Grade I,0.6,0,Falx,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM404977,Typical meningioma NCH_q_592,F,47,Tipic,Grade I,0.8,0,Convexity,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM404978,Typical meningioma NCH_q_574,F,20,Tipic,Grade I,2.6,10,Posterior fossa,13,Normal meningal tissue,1,0,1,False,1,10,3652.5
+GSM404979,Typical meningioma NCH_q_523,F,32,Tipic,Grade I,3.5,0,Supresellar,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM404980,Typical meningioma NCH_q_551,F,43,Tipic,Grade I,1.5,0,Sphenoid wing,7,Normal meningal tissue,1,0,0,False,0,7,2556.75
+GSM404981,Typical meningioma NCH_q_605,M,44,Tipic,Grade I,2.2,0,Supresellar,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404982,Typical meningioma NCH_q_577,F,42,Tipic,Grade I,0.6,0,Posterior fossa,7,Normal meningal tissue,1,0,0,False,0,7,2556.75
+GSM404983,Typical meningioma NCH_q_639,F,24,Tipic,Grade I,3.1,0,Convexity,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM404984,Typical meningioma NCH_q_594,F,33,Tipic,Grade I,1.7,0,Parasagittal,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM404985,Typical meningioma NCH_q_612,F,21,Tipic,Grade I,0.7,0,Sphenoid wing,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM404986,Typical meningioma NCH_q_547,F,55,Tipic,Grade I,1.1,0,Posterior fossa,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM404987,Typical meningioma NCH_q_649,F,40,Tipic,Grade I,0.8,11,Sphenoid wing,14,Normal meningal tissue,1,0,1,False,1,11,4017.75
+GSM404988,Typical meningioma NCH_q_618,M,46,Tipic,Grade I,3.4,0,Olfactory groove,8,Normal meningal tissue,1,0,0,False,0,8,2922.0
+GSM404989,Typical meningioma NCH_q_585,F,18,Tipic,Grade I,2.7,0,Parasagittal,15,Normal meningal tissue,1,0,0,False,0,15,5478.75
+GSM404990,Typical meningioma NCH_q_607,F,45,Atipic,Grade II,3.2,0,Parasagittal,5,Normal meningal tissue,2,1,0,False,0,5,1826.25
+GSM404991,Typical meningioma NCH_q_652,F,52,Atipic,Grade II,4.2,0,Parasagittal,10,Normal meningal tissue,2,1,0,False,0,10,3652.5
+GSM404992,Typical meningioma NCH_q_609,F,26,Atipic,Grade II,4.4,0,Olfactory groove,14,Normal meningal tissue,2,1,0,False,0,14,5113.5
+GSM404993,Typical meningioma NCH_q_486,F,52,Atipic,Grade II,3.7,0,Parasagittal,11,Normal meningal tissue,2,1,0,False,0,11,4017.75
+GSM404994,Typical meningioma NCH_q_643,F,36,Atipic,Grade II,3.2,0,Supresellar,11,Normal meningal tissue,2,1,0,False,0,11,4017.75
+GSM404995,Typical meningioma NCH_q_568,F,31,Atipic,Grade II,4.1,0,Parasagittal,12,Normal meningal tissue,2,1,0,False,0,12,4383.0
+GSM404996,Atypical meningioma NCH_q_593,F,45,Atipic,Grade II,4.6,5,optic nerve,10,Normal meningal tissue,2,1,1,False,1,5,1826.25
+GSM404997,Atypical meningioma NCH_q_584,M,44,Atipic,Grade II,8.3,3,Convexity,5,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM404998,Atypical meningioma NCH_q_597,F,52,Atipic,Grade II,8.3,0,Falx,7,Normal meningal tissue,2,1,0,False,0,7,2556.75
+GSM404999,Atypical meningioma NCH_q_556,F,59,Atipic,Grade II,4.6,3,Sphenoid wing,4,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM405000,Atypical meningioma NCH_q_572,F,61,Atipic,Grade II,8.4,3,Sphenoid wing,6,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM405001,Atypical meningioma NCH_q_550,M,45,Atipic,Grade II,5.2,5,Olfactory groove,10,Normal meningal tissue,2,1,1,False,1,5,1826.25
+GSM405002,Atypical meningioma NCH_q_626,F,48,Atipic,Grade II,3.9,3,Sphenoid wing,6,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM405003,Atypical meningioma NCH_q_549,F,41,Atipic,Grade II,5.1,1,Posterior fossa,10,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM405004,Atypical meningioma NCH_q_576,M,52,Atipic,Grade II,8.4,5,Posterior fossa,10,Normal meningal tissue,2,1,1,False,1,5,1826.25
+GSM405005,Atypical meningioma NCH_q_570,F,63,Atipic,Grade II,4.3,5,Parasagittal,5,Normal meningal tissue,2,1,1,False,1,5,1826.25
+GSM405006,Atypical meningioma NCH_q_526,F,54,Atipic,Grade II,3.9,3,Falx,6,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM405007,Atypical meningioma NCH_q_555,F,58,Atipic,Grade II,8.4,5,Convexity,6,Normal meningal tissue,2,1,1,False,1,5,1826.25
+GSM405008,Atypical meningioma NCH_q_662,M,46,Atipic,Grade II,7.5,4,Convexity,10,Normal meningal tissue,2,1,1,False,1,4,1461.0
+GSM405009,Anaplastic meningioma NCH_q_581,F,65,Atipic,Grade II,10.1,0,Sphenoid wing,1,Normal meningal tissue,2,1,0,False,0,1,365.25
+GSM405010,Anaplastic meningioma NCH_q_611,F,66,Atipic,Grade II,12.1,1,Sphenoid wing,4,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM405011,Anaplastic meningioma NCH_q_553,M,58,Atipic,Grade II,8.8,0,Olfactory groove,2,Normal meningal tissue,2,1,0,False,0,2,730.5
+GSM405012,Anaplastic meningioma NCH_q_608,F,46,Anaplastic,Grade III,23.8,1,Convexity,4,Normal meningal tissue,3,1,1,False,1,1,365.25
+GSM405013,Anaplastic meningioma NCH_q_595,F,47,Anaplastic,Grade III,17.1,1,Convexity,5,Normal meningal tissue,3,1,1,False,1,1,365.25
+GSM405014,Anaplastic meningioma NCH_q_651,F,44,Anaplastic,Grade III,18.5,0,Sphenoid wing,5,Normal meningal tissue,3,1,0,False,0,5,1826.25
+GSM405015,Anaplastic meningioma NCH_q_579,F,62,Anaplastic,Grade III,23.1,0,Falx,3,Normal meningal tissue,3,1,0,False,0,3,1095.75
+GSM405016,Anaplastic meningioma NCH_q_616,F,50,Anaplastic,Grade III,22.1,0,Falx,4,Normal meningal tissue,3,1,0,False,0,4,1461.0
+GSM405017,Anaplastic meningioma NCH_q_645,F,37,Anaplastic,Grade III,13.4,1,Falx,5,Normal meningal tissue,3,1,1,False,1,1,365.25
+GSM405018,Typical meningioma NCH_q_744,F,49,Tipic,Grade I,3.2,0,Sphenoid wing,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM405019,Typical meningioma NCH_q_788,F,24,Tipic,Grade I,2.1,0,Posterior fossa,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM405020,Typical meningioma NCH_q_827,F,45,Tipic,Grade I,3.0,0,Convexity,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM405021,Typical meningioma NCH_q_805,M,32,Tipic,Grade I,0.9,10,Sphenoid wing,14,Normal meningal tissue,1,0,1,False,1,10,3652.5
+GSM405022,Typical meningioma NCH_q_837,F,35,Tipic,Grade I,0.1,0,Supresellar,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM405023,Typical meningioma NCH_q_737,F,51,Tipic,Grade I,2.2,0,Posterior fossa,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM405024,Typical meningioma NCH_q_836,M,56,Tipic,Grade I,2.2,0,Convexity,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM405025,Typical meningioma NCH_q_701,F,33,Tipic,Grade I,3.9,0,Parasagittal,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM405026,Typical meningioma NCH_q_764,F,56,Tipic,Grade I,2.7,6,Parasagittal,7,Normal meningal tissue,1,0,1,False,1,6,2191.5
+GSM405027,Typical meningioma NCH_q_864,M,27,Tipic,Grade I,1.6,0,Supresellar,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM405028,Typical meningioma NCH_q_762,F,20,Tipic,Grade I,3.5,0,Parasagittal,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM405029,Typical meningioma NCH_q_871,F,54,Tipic,Grade I,2.4,0,Posterior fossa,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM405030,Typical meningioma NCH_q_783,M,46,Tipic,Grade I,3.8,9,Falx,11,Normal meningal tissue,1,0,1,False,1,9,3287.25
+GSM405031,Typical meningioma NCH_q_775,F,51,Tipic,Grade I,3.5,0,Falx,8,Normal meningal tissue,1,0,0,False,0,8,2922.0
+GSM405032,Typical meningioma NCH_q_819,F,46,Tipic,Grade I,2.4,0,Sphenoid wing,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM405033,Typical meningioma NCH_q_848,M,31,Tipic,Grade I,2.4,0,Sphenoid wing,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM405034,Typical meningioma NCH_q_860,F,45,Tipic,Grade I,0.8,0,Sphenoid wing,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM405035,Typical meningioma NCH_q_829,F,56,Tipic,Grade I,3.6,0,Olfactory groove,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM405036,Typical meningioma NCH_q_789,F,20,Tipic,Grade I,3.0,0,Olfactory groove,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM405037,Typical meningioma NCH_q_792,F,19,Tipic,Grade I,3.5,0,Olfactory groove,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM405038,Typical meningioma NCH_q_790,F,48,Tipic,Grade I,2.9,0,Falx,7,Normal meningal tissue,1,0,0,False,0,7,2556.75
+GSM405039,Typical meningioma NCH_q_777,F,42,Tipic,Grade I,2.5,12,Supresellar,14,Normal meningal tissue,1,0,1,False,1,12,4383.0
+GSM405040,Typical meningioma NCH_q_815,F,19,Tipic,Grade I,4.0,0,Supresellar,15,Normal meningal tissue,1,0,0,False,0,15,5478.75
+GSM405041,Typical meningioma NCH_q_797,M,21,Tipic,Grade I,1.1,0,Olfactory groove,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM405042,Typical meningioma NCH_q_746,F,66,Tipic,Grade I,0.8,0,Supresellar,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM405043,Typical meningioma NCH_q_774,F,22,Tipic,Grade I,1.7,0,Convexity,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM405044,Typical meningioma NCH_q_828,F,25,Tipic,Grade I,3.0,0,Convexity,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM405045,Typical meningioma NCH_q_800,M,22,Tipic,Grade I,2.5,0,Convexity,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM405046,Typical meningioma NCH_q_862,F,45,Tipic,Grade I,3.1,0,clivius,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM405047,Typical meningioma NCH_q_817,F,41,Tipic,Grade I,2.3,0,Falx,15,Normal meningal tissue,1,0,0,False,0,15,5478.75
+GSM405048,Typical meningioma NCH_q_835,F,35,Tipic,Grade I,1.4,0,Convexity,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM405049,Typical meningioma NCH_q_770,F,37,Tipic,Grade I,2.3,0,Falx,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM405050,Typical meningioma NCH_q_872,F,25,Tipic,Grade I,1.2,11,Parasagittal,13,Normal meningal tissue,1,0,1,False,1,11,4017.75
+GSM405051,Typical meningioma NCH_q_841,F,44,Tipic,Grade I,2.3,0,Convexity,7,Normal meningal tissue,1,0,0,False,0,7,2556.75
+GSM405052,Typical meningioma NCH_q_808,M,51,Tipic,Grade I,1.3,0,Falx,8,Normal meningal tissue,1,0,0,False,0,8,2922.0
+GSM405053,Typical meningioma NCH_q_830,F,68,Atipic,Grade II,3.9,0,Convexity,10,Normal meningal tissue,2,1,0,False,0,10,3652.5
+GSM405054,Typical meningioma NCH_q_875,F,27,Atipic,Grade II,3.7,0,Sphenoid wing,8,Normal meningal tissue,2,1,0,False,0,8,2922.0
+GSM405055,Typical meningioma NCH_q_832,F,61,Atipic,Grade II,3.5,0,Sphenoid wing,4,Normal meningal tissue,2,1,0,False,0,4,1461.0
+GSM405056,Typical meningioma NCH_q_709,F,51,Atipic,Grade II,3.9,0,Parasagittal,11,Normal meningal tissue,2,1,0,False,0,11,4017.75
+GSM405057,Typical meningioma NCH_q_866,F,38,Atipic,Grade II,4.4,0,Sphenoid wing,9,Normal meningal tissue,2,1,0,False,0,9,3287.25
+GSM405058,Typical meningioma NCH_q_791,M,23,Atipic,Grade II,3.3,0,Convexity,14,Normal meningal tissue,2,1,0,False,0,14,5113.5
+GSM405059,Atypical meningioma NCH_q_816,F,42,Atipic,Grade II,4.0,4,optic nerve,7,Normal meningal tissue,2,1,1,False,1,4,1461.0
+GSM405060,Atypical meningioma NCH_q_807,F,45,Atipic,Grade II,7.9,2,Supresellar,6,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM405061,Atypical meningioma NCH_q_820,F,51,Atipic,Grade II,4.1,2,Convexity,6,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM405062,Atypical meningioma NCH_q_779,M,59,Atipic,Grade II,6.4,2,Posterior fossa,6,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM405063,Atypical meningioma NCH_q_795,F,43,Atipic,Grade II,7.5,3,Posterior fossa,5,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM405064,Atypical meningioma NCH_q_773,M,56,Atipic,Grade II,8.0,2,Posterior fossa,5,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM405065,Atypical meningioma NCH_q_849,F,46,Atipic,Grade II,8.5,4,Parasagittal,6,Normal meningal tissue,2,1,1,False,1,4,1461.0
+GSM405066,Atypical meningioma NCH_q_772,F,40,Atipic,Grade II,5.2,4,Falx,7,Normal meningal tissue,2,1,1,False,1,4,1461.0
+GSM405067,Atypical meningioma NCH_q_799,F,37,Atipic,Grade II,8.0,1,Intraventricular,11,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM405068,Atypical meningioma NCH_q_793,M,60,Atipic,Grade II,6.4,6,Parasagittal,6,Normal meningal tissue,2,1,1,False,1,6,2191.5
+GSM405069,Atypical meningioma NCH_q_749,F,49,Atipic,Grade II,3.9,4,Olfactory groove,7,Normal meningal tissue,2,1,1,False,1,4,1461.0
+GSM405070,Atypical meningioma NCH_q_778,F,45,Atipic,Grade II,6.1,1,Falx,9,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM405071,Atypical meningioma NCH_q_885,F,57,Atipic,Grade II,6.0,5,Supresellar,9,Normal meningal tissue,2,1,1,False,1,5,1826.25
+GSM405072,Anaplastic meningioma NCH_q_804,F,49,Atipic,Grade II,12.1,1,Posterior fossa,1,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM405073,Anaplastic meningioma NCH_q_834,F,46,Atipic,Grade II,11.6,0,Sphenoid wing,2,Normal meningal tissue,2,1,0,False,0,2,730.5
+GSM405074,Anaplastic meningioma NCH_q_776,M,52,Atipic,Grade II,9.7,2,Sphenoid wing,5,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM405075,Anaplastic meningioma NCH_q_831,F,67,Anaplastic,Grade III,15.8,0,Parasagittal,5,Normal meningal tissue,3,1,0,False,0,5,1826.25
+GSM405076,Anaplastic meningioma NCH_q_818,F,67,Anaplastic,Grade III,10.7,1,Sphenoid wing,2,Normal meningal tissue,3,1,1,False,1,1,365.25
+GSM405077,Anaplastic meningioma NCH_q_874,F,61,Anaplastic,Grade III,10.0,0,Olfactory groove,3,Normal meningal tissue,3,1,0,False,0,3,1095.75
+GSM405078,Anaplastic meningioma NCH_q_802,F,58,Anaplastic,Grade III,9.2,1,Olfactory groove,3,Normal meningal tissue,3,1,1,False,1,1,365.25
+GSM405079,Anaplastic meningioma NCH_q_839,M,34,Anaplastic,Grade III,14.4,0,Falx,4,Normal meningal tissue,3,1,0,False,0,4,1461.0
+GSM405080,Anaplastic meningioma NCH_q_868,F,41,Anaplastic,Grade III,13.4,0,Sphenoid wing,6,Normal meningal tissue,3,1,0,False,0,6,2191.5
+GSM405081,Typical meningioma NCH_q_975,F,19,Tipic,Grade I,0.1,0,Sphenoid wing,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM405082,Typical meningioma NCH_q_1019,F,30,Tipic,Grade I,1.0,0,Falx,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM405083,Typical meningioma NCH_q_1058,M,41,Tipic,Grade I,3.1,0,Falx,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM405084,Typical meningioma NCH_q_1036,F,30,Tipic,Grade I,2.0,9,Convexity,11,Normal meningal tissue,1,0,1,False,1,9,3287.25
+GSM405085,Typical meningioma NCH_q_1068,M,44,Tipic,Grade I,3.8,0,Posterior fossa,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM405086,Typical meningioma NCH_q_968,F,46,Tipic,Grade I,0.6,0,Convexity,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM405087,Typical meningioma NCH_q_1067,F,27,Tipic,Grade I,3.3,0,Sphenoid wing,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM405088,Typical meningioma NCH_q_932,M,43,Tipic,Grade I,2.0,7,Parasagittal,10,Normal meningal tissue,1,0,1,False,1,7,2556.75
+GSM405089,Typical meningioma NCH_q_995,F,42,Tipic,Grade I,2.3,0,Sphenoid wing,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM405090,Typical meningioma NCH_q_1095,F,19,Tipic,Grade I,2.2,0,optic nerve,14,Normal meningal tissue,1,0,0,False,0,14,5113.5
+GSM405091,Typical meningioma NCH_q_993,F,16,Tipic,Grade I,1.0,0,Olfactory groove,15,Normal meningal tissue,1,0,0,False,0,15,5478.75
+GSM405092,Typical meningioma NCH_q_1102,M,41,Tipic,Grade I,3.5,11,Sphenoid wing,14,Normal meningal tissue,1,0,1,False,1,11,4017.75
+GSM405093,Typical meningioma NCH_q_1014,F,38,Tipic,Grade I,2.7,0,Supresellar,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM405094,Typical meningioma NCH_q_1006,F,55,Tipic,Grade I,2.9,0,Falx,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM405095,Typical meningioma NCH_q_1050,F,39,Tipic,Grade I,2.8,0,Falx,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM405096,Typical meningioma NCH_q_1079,F,48,Tipic,Grade I,3.8,0,Supresellar,5,Normal meningal tissue,1,0,0,False,0,5,1826.25
+GSM405097,Typical meningioma NCH_q_1091,M,31,Tipic,Grade I,0.4,0,Falx,11,Normal meningal tissue,1,0,0,False,0,11,4017.75
+GSM405098,Typical meningioma NCH_q_1060,F,40,Tipic,Grade I,0.7,0,Sphenoid wing,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM405099,Typical meningioma NCH_q_1020,F,29,Tipic,Grade I,2.1,0,Falx,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM405100,Typical meningioma NCH_q_1023,F,43,Tipic,Grade I,0.9,10,Falx,12,Normal meningal tissue,1,0,1,False,1,10,3652.5
+GSM405101,Typical meningioma NCH_q_1021,M,45,Tipic,Grade I,4.3,0,Convexity,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM405102,Typical meningioma NCH_q_1008,F,56,Tipic,Grade I,1.6,0,Parasagittal,10,Normal meningal tissue,1,0,0,False,0,10,3652.5
+GSM405103,Typical meningioma NCH_q_1046,F,37,Tipic,Grade I,1.8,0,Sphenoid wing,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM405104,Typical meningioma NCH_q_1028,F,28,Tipic,Grade I,3.3,0,Sphenoid wing,15,Normal meningal tissue,1,0,0,False,0,15,5478.75
+GSM405105,Typical meningioma NCH_q_977,M,34,Tipic,Grade I,4.2,0,Sphenoid wing,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM405106,Typical meningioma NCH_q_1005,F,51,Tipic,Grade I,3.7,0,Posterior fossa,15,Normal meningal tissue,1,0,0,False,0,15,5478.75
+GSM405107,Typical meningioma NCH_q_1059,F,41,Tipic,Grade I,4.3,0,Sphenoid wing,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM405108,Typical meningioma NCH_q_1031,F,30,Tipic,Grade I,1.5,0,Parasagittal,15,Normal meningal tissue,1,0,0,False,0,15,5478.75
+GSM405109,Typical meningioma NCH_q_1093,M,28,Tipic,Grade I,2.3,0,Sphenoid wing,9,Normal meningal tissue,1,0,0,False,0,9,3287.25
+GSM405110,Typical meningioma NCH_q_1048,F,47,Tipic,Grade I,3.1,0,Supresellar,12,Normal meningal tissue,1,0,0,False,0,12,4383.0
+GSM405111,Typical meningioma NCH_q_1066,F,19,Tipic,Grade I,0.9,0,Olfactory groove,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM405112,Typical meningioma NCH_q_1001,F,34,Tipic,Grade I,3.2,12,Convexity,14,Normal meningal tissue,1,0,1,False,1,12,4383.0
+GSM405113,Typical meningioma NCH_q_1103,M,21,Tipic,Grade I,3.1,0,Supresellar,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM405114,Typical meningioma NCH_q_1072,F,58,Tipic,Grade I,3.0,0,Parasagittal,4,Normal meningal tissue,1,0,0,False,0,4,1461.0
+GSM405115,Typical meningioma NCH_q_1039,F,43,Tipic,Grade I,2.7,0,Supresellar,13,Normal meningal tissue,1,0,0,False,0,13,4748.25
+GSM405116,Typical meningioma NCH_q_1061,F,49,Atipic,Grade II,4.3,0,Olfactory groove,14,Normal meningal tissue,2,1,0,False,0,14,5113.5
+GSM405117,Typical meningioma NCH_q_1106,F,35,Atipic,Grade II,3.9,0,Posterior fossa,11,Normal meningal tissue,2,1,0,False,0,11,4017.75
+GSM405118,Typical meningioma NCH_q_1063,F,34,Atipic,Grade II,4.4,0,Supresellar,9,Normal meningal tissue,2,1,0,False,0,9,3287.25
+GSM405119,Typical meningioma NCH_q_940,F,48,Atipic,Grade II,3.9,0,Posterior fossa,15,Normal meningal tissue,2,1,0,False,0,15,5478.75
+GSM405120,Typical meningioma NCH_q_1097,F,49,Atipic,Grade II,3.8,0,Posterior fossa,10,Normal meningal tissue,2,1,0,False,0,10,3652.5
+GSM405121,Typical meningioma NCH_q_1022,M,43,Atipic,Grade II,3.8,0,Sphenoid wing,12,Normal meningal tissue,2,1,0,False,0,12,4383.0
+GSM405122,Atypical meningioma NCH_q_1047,F,34,Atipic,Grade II,4.4,3,Convexity,8,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM405123,Atypical meningioma NCH_q_1038,F,41,Atipic,Grade II,5.8,1,Olfactory groove,9,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM405124,Atypical meningioma NCH_q_1051,F,29,Atipic,Grade II,6.4,4,Parasagittal,8,Normal meningal tissue,2,1,1,False,1,4,1461.0
+GSM405125,Atypical meningioma NCH_q_1010,F,51,Atipic,Grade II,4.4,2,Posterior fossa,5,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM405126,Atypical meningioma NCH_q_1026,F,49,Atipic,Grade II,6.2,0,Parasagittal,6,Normal meningal tissue,2,1,0,False,0,6,2191.5
+GSM405127,Atypical meningioma NCH_q_1004,F,53,Atipic,Grade II,3.8,1,Convexity,10,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM405128,Atypical meningioma NCH_q_1080,F,52,Atipic,Grade II,6.2,4,Sphenoid wing,5,Normal meningal tissue,2,1,1,False,1,4,1461.0
+GSM405129,Atypical meningioma NCH_q_1003,F,48,Atipic,Grade II,7.8,3,Falx,8,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM405130,Atypical meningioma NCH_q_1030,M,60,Atipic,Grade II,8.3,3,Parasagittal,7,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM405131,Atypical meningioma NCH_q_1024,F,41,Atipic,Grade II,7.4,1,Olfactory groove,4,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM405132,Atypical meningioma NCH_q_980,F,54,Atipic,Grade II,3.9,4,Intraventricular,9,Normal meningal tissue,2,1,1,False,1,4,1461.0
+GSM405133,Atypical meningioma NCH_q_1009,F,47,Atipic,Grade II,4.3,3,clivius,6,Normal meningal tissue,2,1,1,False,1,3,1095.75
+GSM405134,Atypical meningioma NCH_q_1116,M,39,Atipic,Grade II,6.1,2,Convexity,7,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM405135,Anaplastic meningioma NCH_q_1035,F,68,Atipic,Grade II,9.3,1,Sphenoid wing,4,Normal meningal tissue,2,1,1,False,1,1,365.25
+GSM405136,Anaplastic meningioma NCH_q_1065,F,58,Atipic,Grade II,13.0,0,Parasagittal,3,Normal meningal tissue,2,1,0,False,0,3,1095.75
+GSM405137,Anaplastic meningioma NCH_q_1007,M,54,Atipic,Grade II,11.9,2,Convexity,4,Normal meningal tissue,2,1,1,False,1,2,730.5
+GSM405138,Anaplastic meningioma NCH_q_1062,F,48,Anaplastic,Grade III,21.2,0,Supresellar,6,Normal meningal tissue,3,1,0,False,0,6,2191.5
+GSM405139,Anaplastic meningioma NCH_q_1049,F,55,Anaplastic,Grade III,21.6,0,Convexity,4,Normal meningal tissue,3,1,0,False,0,4,1461.0
+GSM405140,Anaplastic meningioma NCH_q_1105,F,56,Anaplastic,Grade III,20.7,1,Convexity,4,Normal meningal tissue,3,1,1,False,1,1,365.25
+GSM405141,Anaplastic meningioma NCH_q_1033,F,62,Anaplastic,Grade III,11.9,1,Olfactory groove,1,Normal meningal tissue,3,1,1,False,1,1,365.25
+GSM405142,Anaplastic meningioma NCH_q_1070,F,54,Anaplastic,Grade III,18.9,0,Olfactory groove,5,Normal meningal tissue,3,1,0,False,0,5,1826.25
+GSM405143,Anaplastic meningioma NCH_q_1099,F,62,Anaplastic,Grade III,13.9,0,Convexity,4,Normal meningal tissue,3,1,0,False,0,4,1461.0

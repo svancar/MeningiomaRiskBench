@@ -1,0 +1,19 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0) - Author-Curated Dataset License Notice
+
+All original curated data tables, metadata dictionaries, search and screening logs, GEO preprocessing
+derivations, and benchmark output CSVs authored for MeningiomaRiskBench (excluding software scripts
+licensed under the MIT License in LICENSE, and excluding third-party publisher supplementary files
+designated as Zone B link_only_upstream in DATA_LICENSES.md and MANIFEST.tsv) are released under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Full Legal Code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Summary of CC BY 4.0 Permissions:
+- Share: copy and redistribute the material in any medium or format for any purpose, even commercially.
+- Adapt: remix, transform, and build upon the material for any purpose, even commercially.
+- Attribution: you must give appropriate credit, provide a link to the license, and indicate if changes
+  were made. You may do so in any reasonable manner, but not in any way that suggests the licensor
+  endorses you or your use.
+
+Third-party underlying source records retrieved from NCBI GEO or cited publications retain their
+original repository or publisher terms and attributions as itemized per file in DATA_LICENSES.md.

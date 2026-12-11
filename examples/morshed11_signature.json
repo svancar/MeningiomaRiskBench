@@ -1,0 +1,9 @@
+{
+  "name": "Morshed11",
+  "up_genes": ["CDK6", "CDKN2C", "CKS2", "KIF20A", "PGK1", "TAGLN"],
+  "down_genes": ["ARID1B", "ESR1", "LINC02593", "PGR", "TMEM30B"],
+  "alias_map": {
+    "CDC50B": "TMEM30B",
+    "RP11-54O7.3": "LINC02593"
+  }
+}

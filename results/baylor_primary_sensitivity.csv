@@ -1,0 +1,13 @@
+analysis,subset,model,ci_method,n,events,auc,auc_lo,auc_hi,mean_pred,oe,citl,slope,brier
+within_primary_restandardized_grade,Baylor primary (n=145),Olar18,point_only,145,29,0.579667063020214,,,0.3644251020672182,0.5488096151046972,-0.9779007429365719,0.2931927027840661,0.2060834655734942
+within_primary_restandardized_grade,Baylor primary (n=145),Morshed11_P,point_only,145,29,0.8275862068965517,,,0.3689916723226697,0.5420176524339209,-1.0875953568268621,0.8445152095213838,0.16089877160737331
+within_primary_restandardized_grade,Baylor primary (n=145),NatMed34,point_only,145,29,0.7583234244946492,,,0.35515391378789407,0.5631361284095112,-0.9051364636381217,1.1778327224063425,0.16216924473203095
+descriptive_untimed_binary_recurrence,Baylor primary all (untimed binary Y/N),Olar18,ordinary_bootstrap,145,22,0.5938654841093866,0.44472455648926235,0.7288057742782151,,,,,
+descriptive_untimed_binary_recurrence,Baylor primary all (untimed binary Y/N),Morshed11_P,ordinary_bootstrap,145,22,0.6548410938654841,0.5299914369256474,0.7824862202945694,,,,,
+descriptive_untimed_binary_recurrence,Baylor primary all (untimed binary Y/N),NatMed34,ordinary_bootstrap,145,22,0.7195121951219512,0.5871963469347191,0.8436863396933716,,,,,
+descriptive_untimed_binary_recurrence,Baylor primary WHO I all (untimed binary Y/N),Olar18,stratified_bootstrap,116,13,0.5459297983569829,0.3666355489171023,0.7244585511575801,,,,,
+descriptive_untimed_binary_recurrence,Baylor primary WHO I all (untimed binary Y/N),Morshed11_P,stratified_bootstrap,116,13,0.5892457057505601,0.42567214339059,0.7513069454817027,,,,,
+descriptive_untimed_binary_recurrence,Baylor primary WHO I all (untimed binary Y/N),NatMed34,stratified_bootstrap,116,13,0.6303211351755041,0.46299477221807317,0.7804331590739357,,,,,
+descriptive_untimed_binary_recurrence,Baylor primary WHO I GTR (untimed binary Y/N),Olar18,stratified_bootstrap,90,4,0.6773255813953488,0.2761627906976744,0.9941860465116279,,,,,
+descriptive_untimed_binary_recurrence,Baylor primary WHO I GTR (untimed binary Y/N),Morshed11_P,stratified_bootstrap,90,4,0.7906976744186046,0.622093023255814,0.9418604651162791,,,,,
+descriptive_untimed_binary_recurrence,Baylor primary WHO I GTR (untimed binary Y/N),NatMed34,stratified_bootstrap,90,4,0.8604651162790697,0.7209302325581395,0.9883720930232558,,,,,

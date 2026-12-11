@@ -1,0 +1,11 @@
+stage,label,count
+identified_query_hits,Pre-deduplication database query hits (PubMed 162 + Europe PMC 502; single snapshot in SEARCH_RECORDS.csv),664
+duplicates_removed,Exact cross-query and PubMed/Europe PMC duplicates removed (111 PMID + 27 non-PMID),138
+records_screened,Unique database records screened (448 PMID-indexed + 78 non-PMID [47 PMC abstracts + 31 PPR preprints]; single reviewer),526
+records_excluded_tiab,"Excluded at title/abstract (428 PMID + 77 non-PMID: non-model biology, conference abstracts, imaging/radiomics, case reports, reviews)",505
+citation_tracked_added,Full-text report added via citation tracking from NicheProxy PPR1242111 (Maas et al. 2026 PMID 41663806),1
+reports_sought,Full-text reports sought for retrieval (21 database + 1 citation-tracked),22
+reports_not_retrieved,Full-text reports not retrieved,0
+reports_assessed,Full-text reports assessed for eligibility,22
+fulltext_excluded,Full texts excluded with reasons (1 reference portal Sahm 2017; 3 single-gene; 2 miRNA/review; 1 descriptive atlas),7
+entries_appraised,"Entries appraised in disclosure & PROBAST audit (13 primary models [6 bulk-expression], 1 validation, 1 preprint)",15

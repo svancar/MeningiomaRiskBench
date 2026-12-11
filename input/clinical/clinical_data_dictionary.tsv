@@ -1,0 +1,23 @@
+field	type	description	availability	source
+dataset	string	NCBI GEO series accession (GSE16581, GSE43290, GSE9438, GSE136661, GSE183653)		
+sample_id	string	Primary sample identifier matching expression matrix column headers (GEO GSM accession)		
+sample_alias	string	Stable dataset-scoped specimen alias (<dataset>_<001..N>)		
+gsm	string	NCBI GEO sample accession (GSM ID)		
+species	string	Organism scientific name (Homo sapiens)		
+taxon_id	integer	NCBI Taxonomy identifier (9606)		
+tissue	categorical	Sampled tissue type (meningioma or normal_meninges)		
+diagnosis	categorical	Histopathological diagnosis (Meningioma or Normal meninges)		
+specimen_type	categorical	Biological specimen role (primary_tumour, recurrent_tumour, or normal_meninges)		
+cohort_role	categorical	Benchmark role (training_side, unlabelled_comparator, or putatively_external_evaluation)		
+title	string	Original GEO sample title string		
+patient_id	string	Genuine patient/case identifier where publicly available (M<id> in GSE183653; GEO subject code in GSE43290; NA otherwise)		
+patient_id_source	categorical	Provenance of patient_id (GEO_title_Meningioma_number for GSE183653 M-IDs parsed from GEO Sample_title; GEO_patient_code for GSE43290; unavailable_in_GEO otherwise).		
+linked_primary_cluster_id		Deterministic patient-cluster identifier (BAYLOR_CL_<primary_id>) linking the 9 Baylor primary tumours and their 15 recurrent lesions (24 specimens total) derived from Patel Dataset S1; NA otherwise.	24 clustered GSE136661 rows; NA otherwise	Derived from patel_s1_linkage.csv
+age	float	Patient age in years at surgery where reported in GEO (NA if missing)		
+sex	categorical	Biological sex (female, male, or NA)		
+WHO_grade	integer	Investigator-assigned WHO histopathological grade (1, 2, 3, or NA for ungraded/normal controls)		
+choudhury_class	categorical	Placeholder column (NA in GigaDB-mirrored table to respect Springer Nature supplementary terms); Choudhury DNA-methylation groups (Merlin-intact/Immune-enriched/Hypermitotic) are joined dynamically at runtime from the Zone-B link-only file input/labels/GSE183653_choudhury_labels.tsv when present.	NA in mirror (joined at runtime from link-only file)	
+recurrence	categorical	Binary recurrence flag where reported (yes, no, or NA; untimed in GSE136661 Patel S1 and GSE16581)		
+tts	float	Undocumented GEO numeric time field in GSE16581 only (exploratory; not used for survival claims; NA otherwise)		
+platform	string	GEO platform GPL accession		
+notes	string	Per-specimen curation and provenance note		

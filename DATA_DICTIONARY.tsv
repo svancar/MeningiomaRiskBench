@@ -1,0 +1,830 @@
+table	column	type	allowed_values_or_units	description
+input/clinical/clinical_data_dictionary.tsv	field	string	column name	Column name in clinical_master.tsv
+input/clinical/clinical_data_dictionary.tsv	type	string	data type	Machine-readable data type
+input/clinical/clinical_data_dictionary.tsv	description	string	free text	Human-readable description of file or column
+input/clinical/clinical_data_dictionary.tsv	availability	string	cohort coverage summary	Per-cohort completeness and availability summary for the documented clinical variable
+input/clinical/clinical_data_dictionary.tsv	source	string	free text / GEO / DOI	Upstream provenance or curation source of the clinical variable
+input/clinical/clinical_master.tsv	dataset	string	GSE16581; GSE43290; GSE9438; GSE136661; GSE183653	NCBI GEO series accession
+input/clinical/clinical_master.tsv	sample_id	string	GSM<digits>	Primary sample identifier matching expression matrix column headers (GEO GSM accession)
+input/clinical/clinical_master.tsv	sample_alias	string	<dataset>_<001..N>	Stable dataset-scoped specimen alias
+input/clinical/clinical_master.tsv	gsm	string	GSM<digits>	NCBI GEO sample accession (GSM ID)
+input/clinical/clinical_master.tsv	species	string	Homo sapiens	Organism scientific name
+input/clinical/clinical_master.tsv	taxon_id	integer	9606	NCBI Taxonomy identifier
+input/clinical/clinical_master.tsv	tissue	categorical	meningioma; normal_meninges	Sampled tissue type
+input/clinical/clinical_master.tsv	diagnosis	categorical	Meningioma; Normal meninges	Histopathological diagnosis
+input/clinical/clinical_master.tsv	specimen_type	categorical	primary_tumour; recurrent_tumour; normal_meninges	Biological specimen role
+input/clinical/clinical_master.tsv	cohort_role	categorical	training_side; unlabelled_comparator; putatively_external_evaluation	Benchmark role of cohort
+input/clinical/clinical_master.tsv	title	string	non-empty GEO title string	Original GEO sample title string
+input/clinical/clinical_master.tsv	patient_id	string	M<id> / GEO code / NA	Genuine patient/case identifier where publicly available (M<id> in GSE183653; GEO subject code in GSE43290; NA otherwise)
+input/clinical/clinical_master.tsv	patient_id_source	categorical	Choudhury_2022_SuppTable_M_ID; GEO_patient_code; unavailable_in_GEO	Provenance of patient_id
+input/clinical/clinical_master.tsv	linked_primary_cluster_id	string	BAYLOR_CL_<primary_id> or NA	Patient-level primary-tumour cluster identifier linking Baylor recurrent lesions (n=15) and their 9 matched primaries (24 linked rows total)
+input/clinical/clinical_master.tsv	age	float	years (>0) or NA	Patient age in years at surgery where reported in GEO
+input/clinical/clinical_master.tsv	sex	categorical	female; male; NA	Biological sex where reported in GEO
+input/clinical/clinical_master.tsv	WHO_grade	integer	1; 2; 3; NA	Investigator-assigned WHO histopathological grade (NA for ungraded/normal controls)
+input/clinical/clinical_master.tsv	choudhury_class	categorical	NA in Zone A; Merlin-intact/Immune-enriched/Hypermitotic in Zone B	Paired Choudhury 2022 methylation group (kept NA in Zone-A clinical_master.tsv; joined at runtime from Zone-B upstream file)
+input/clinical/clinical_master.tsv	recurrence	categorical	yes; no; NA	Binary recurrence flag where reported (untimed in GSE136661 Patel S1 and GSE16581)
+input/clinical/clinical_master.tsv	tts	float	numeric (GSE16581 only) or NA	Undocumented GEO numeric time field in GSE16581 only (exploratory; not used for survival claims)
+input/clinical/clinical_master.tsv	platform	string	GPL<digits>	NCBI GEO platform accession
+input/clinical/clinical_master.tsv	notes	string	free text or NA	Per-specimen curation and provenance note
+input/clinical/clinical_validation.tsv	dataset	string	GEO accession	Source GEO cohort identifier
+input/clinical/clinical_validation.tsv	clinical_samples	integer	specimens	Specimen count in clinical_master.tsv
+input/clinical/clinical_validation.tsv	expr_samples	integer	specimens	Specimen count in harmonised expression matrix
+input/clinical/clinical_validation.tsv	one_to_one	boolean	True / False	Whether clinical and expression sample IDs match 1-to-1
+input/ed3_identifiers.csv	ED3_ID	string	identifier	Patient/sample identifier from Chen et al. (2023) Extended Data Fig. 3
+input/ed4f_reference.csv	ARID1B	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene ARID1B
+input/ed4f_reference.csv	CCL21	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CCL21
+input/ed4f_reference.csv	CCN1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CCN1
+input/ed4f_reference.csv	CCND2	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CCND2
+input/ed4f_reference.csv	CD3E	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CD3E
+input/ed4f_reference.csv	CDC20	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CDC20
+input/ed4f_reference.csv	CDK6	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CDK6
+input/ed4f_reference.csv	CDKN2A	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CDKN2A
+input/ed4f_reference.csv	CDKN2C	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CDKN2C
+input/ed4f_reference.csv	CHEK1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CHEK1
+input/ed4f_reference.csv	CKS2	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CKS2
+input/ed4f_reference.csv	COL1A1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene COL1A1
+input/ed4f_reference.csv	ESR1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene ESR1
+input/ed4f_reference.csv	EZH2	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene EZH2
+input/ed4f_reference.csv	FBLIM1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene FBLIM1
+input/ed4f_reference.csv	FGFR4	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene FGFR4
+input/ed4f_reference.csv	GAS1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene GAS1
+input/ed4f_reference.csv	IFNGR1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene IFNGR1
+input/ed4f_reference.csv	IGF2	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene IGF2
+input/ed4f_reference.csv	KDR	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene KDR
+input/ed4f_reference.csv	KIF20A	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene KIF20A
+input/ed4f_reference.csv	KRT14	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene KRT14
+input/ed4f_reference.csv	MDM4	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene MDM4
+input/ed4f_reference.csv	MMP9	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene MMP9
+input/ed4f_reference.csv	MUTYH	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene MUTYH
+input/ed4f_reference.csv	MYBL1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene MYBL1
+input/ed4f_reference.csv	PGK1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene PGK1
+input/ed4f_reference.csv	PGR	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene PGR
+input/ed4f_reference.csv	PIM1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene PIM1
+input/ed4f_reference.csv	SPOP	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene SPOP
+input/ed4f_reference.csv	TAGLN	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene TAGLN
+input/ed4f_reference.csv	TMEM30B	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene TMEM30B
+input/ed4f_reference.csv	USF1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene USF1
+input/ed4f_reference.csv	Cohort	string	institution name	Contributing clinical institution in Chen et al. (2023) ED4f
+input/F5_scores.csv	gsm	string	GEO GSM accession	NCBI GEO specimen accession
+input/F5_scores.csv	grade	integer	1 / 2 / 3	WHO histological grade
+input/F5_scores.csv	grade_binary	integer	0 / 1	Binary WHO grade indicator (1 = grade 2/3, 0 = grade 1)
+input/F5_scores.csv	MPscore_A	float	ssGSEA difference	Reconstructed direction-only MPscore (ssGSEA up minus down, GSE74385 signs)
+input/F5_scores.csv	MPscore_B	float	z-score difference	Alternative z-scored MPscore variant
+input/F6_scores.csv	dataset	string	GEO accession	Source GEO cohort identifier
+input/F6_scores.csv	sample_id	string	GEO GSM accession	Specimen identifier matching expression matrix columns
+input/F6_scores.csv	grade	integer	1 / 2 / 3	WHO histological grade
+input/F6_scores.csv	grade_binary	integer	0 / 1	Binary WHO grade indicator (1 = grade 2/3, 0 = grade 1)
+input/F6_scores.csv	proxy_ssgsea	float	ssGSEA difference	Exploratory microglia minus macrophage bulk niche proxy (preprint gene sets)
+input/fig1_score_reference.csv	ARID1B	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene ARID1B
+input/fig1_score_reference.csv	CCL21	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CCL21
+input/fig1_score_reference.csv	CCN1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CCN1
+input/fig1_score_reference.csv	CCND2	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CCND2
+input/fig1_score_reference.csv	CD3E	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CD3E
+input/fig1_score_reference.csv	CDC20	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CDC20
+input/fig1_score_reference.csv	CDK6	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CDK6
+input/fig1_score_reference.csv	CDKN2A	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CDKN2A
+input/fig1_score_reference.csv	CDKN2C	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CDKN2C
+input/fig1_score_reference.csv	CHEK1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CHEK1
+input/fig1_score_reference.csv	CKS2	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene CKS2
+input/fig1_score_reference.csv	COL1A1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene COL1A1
+input/fig1_score_reference.csv	ESR1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene ESR1
+input/fig1_score_reference.csv	EZH2	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene EZH2
+input/fig1_score_reference.csv	FBLIM1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene FBLIM1
+input/fig1_score_reference.csv	FGFR4	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene FGFR4
+input/fig1_score_reference.csv	GAS1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene GAS1
+input/fig1_score_reference.csv	IFNGR1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene IFNGR1
+input/fig1_score_reference.csv	IGF2	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene IGF2
+input/fig1_score_reference.csv	KDR	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene KDR
+input/fig1_score_reference.csv	KIF20A	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene KIF20A
+input/fig1_score_reference.csv	KRT14	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene KRT14
+input/fig1_score_reference.csv	LINC02593	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene LINC02593
+input/fig1_score_reference.csv	MDM4	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene MDM4
+input/fig1_score_reference.csv	MMP9	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene MMP9
+input/fig1_score_reference.csv	MUTYH	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene MUTYH
+input/fig1_score_reference.csv	MYBL1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene MYBL1
+input/fig1_score_reference.csv	PGK1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene PGK1
+input/fig1_score_reference.csv	PGR	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene PGR
+input/fig1_score_reference.csv	PIM1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene PIM1
+input/fig1_score_reference.csv	SPOP	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene SPOP
+input/fig1_score_reference.csv	TAGLN	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene TAGLN
+input/fig1_score_reference.csv	TMEM30B	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene TMEM30B
+input/fig1_score_reference.csv	USF1	float	log-scale expression	Published Chen et al. (2023) normalized expression value for gene USF1
+input/fig1_score_reference.csv	RISK.SCORE	float	[0, 1]	Published continuous 34-gene risk score from Chen et al. (2023) Fig. 1c-e
+input/fig1_score_reference.csv	RISK.GROUP.LFFR	string	Low / Intermediate / High	Published 34-gene local freedom from recurrence risk tier
+input/gse189672_overlap_reconciliation.csv	workbook_sample	string	specimen label	Baylor specimen identifier from Bayley et al. (2022) Table S5 / GSE189672
+input/gse189672_overlap_reconciliation.csv	in_GSE136661_by_title	boolean	True / False	Whether specimen matches GSE136661 GEO sample title exactly (101/110)
+input/gse189672_overlap_reconciliation.csv	gse136661_gsm	string	GEO GSM or empty	Matched GSE136661 GEO GSM accession
+input/gse189672_overlap_reconciliation.csv	in_patel_linkage_exact	boolean	True / False	Exact string match to patel_s1_linkage.csv specimen column prior to stripping '*' (97/110)
+input/gse189672_overlap_reconciliation.csv	patel_asterisk_radiation_history	boolean	True / False	Whether specimen carries trailing '*' childhood-radiation history marker in Patel S1 (4/110)
+input/gse189672_overlap_reconciliation.csv	in_GSE136661_after_asterisk_join	boolean	True / False	Match to patel_s1_linkage.csv after stripping trailing '*' (101/110)
+input/historical/gse16181_metadata.csv	sample_id	string	GEO GSM accession	Specimen identifier matching expression matrix columns
+input/historical/gse16181_metadata.csv	title	string	free text	Article, conference abstract, or preprint title
+input/historical/gse16181_metadata.csv	sex	string	string or NA	Column 'sex' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	age	integer	integer	Column 'age' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	histology	string	string or NA	Column 'histology' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	grade_raw	string	string or NA	Column 'grade_raw' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	mib1	float	numeric	Column 'mib1' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	recurrence_years	integer	integer	Column 'recurrence_years' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	location	string	string or NA	Column 'location' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	survival_years	integer	integer	Column 'survival_years' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	reference_tissue	string	string or NA	Column 'reference_tissue' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	grade	integer	1 / 2 / 3	WHO histological grade
+input/historical/gse16181_metadata.csv	grade_binary	integer	0 / 1	Binary WHO grade indicator (1 = grade 2/3, 0 = grade 1)
+input/historical/gse16181_metadata.csv	recurrence_event	integer	integer	Column 'recurrence_event' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	implausible_time	boolean	True / False	Column 'implausible_time' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	recurrence_event_plausible	integer	integer	Column 'recurrence_event_plausible' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	time_years	integer	integer	Column 'time_years' in gse16181_metadata.csv
+input/historical/gse16181_metadata.csv	time_days	float	numeric	Column 'time_days' in gse16181_metadata.csv
+input/historical/gsva_scores.csv	sample_id	string	GEO GSM accession	Specimen identifier matching expression matrix columns
+input/historical/gsva_scores.csv	grade_binary	integer	0 / 1	Binary WHO grade indicator (1 = grade 2/3, 0 = grade 1)
+input/historical/gsva_scores.csv	MPscore_A	float	ssGSEA difference	Reconstructed direction-only MPscore (ssGSEA up minus down, GSE74385 signs)
+input/historical/gsva_scores.csv	MPscore_B	float	z-score difference	Alternative z-scored MPscore variant
+input/inventory.csv	accession	string	GEO GSE accession(s) separated by /	Primary public dataset identifier or SuperSeries family
+input/inventory.csv	n_samples	string	free text count summary	Reported sample count summary including subgroup breakdown
+input/inventory.csv	platform	string	GPL/assay string	Assay or sequencing platform
+input/inventory.csv	modality	string	free text	Detailed experimental modality
+input/inventory.csv	clinical_fields	string	free text or NA	Publicly linked clinical fields verified in GEO metadata
+input/inventory.csv	outcome_events	string	free text or NA	Publicly verified recurrence/progression event counts and follow-up availability
+input/inventory.csv	access	string	direct / controlled	Public repository access tier
+input/inventory.csv	included	string	yes / auxiliary / no	Whether included in the harmonised benchmark deposit
+input/inventory.csv	reason	string	free text	Audit inclusion or exclusion rationale
+input/inventory.csv	source_evidence	string	PMID/GEO/URL	Primary literature or GEO source citation
+input/inventory.csv	n_upper	integer	>=0	Accession-level specimen record count prior to study-family deduplication
+input/inventory.csv	dedup_excluded	string	free text or NA	Explanation of records subtracted for within-family multi-omic or subseries overlap
+input/inventory.csv	n_dedup	integer	>=0	Study-family adjusted unique specimen estimate (within-family)
+input/inventory.csv	modality_f1	string	categorical	Harmonised modality category used for Figure 1
+input/inventory.csv	n_accessions	integer	>=1	Number of distinct GEO accessions represented in this row
+input/inventory.csv	geo_verified_grade_n	integer	>= 0	Number of deduplicated-within-family tumours with complete per-sample multi-grade WHO annotations exposed directly in GEO metadata (cohorts lacking per-sample grade linkage or single-grade-only sets coded 0)
+input/inventory.csv	specimen_scope_note	string	free text or NA	Explicit note on non-meningioma, control, xenograft, organoid, or SuperSeries provenance
+input/inventory.csv	in_gigadb_deposit	string	yes / no	Whether harmonised expression matrix is deposited in GigaDB Layer 1 (5 cohorts)
+input/inventory.csv	scope	string	deposited / auxiliary_reference / inventory_only	Role in Layer 1 deposit vs. Layer 2 meta-research inventory
+input/inventory.csv	n_non_meningioma_or_control_explicit	integer	>=0	Explicitly enumerated non-meningioma CNS, normal control, PDX, or organoid records in row
+input/inventory.csv	geo_checked_date	string	YYYY-MM-DD	Date row was verified against live NCBI GEO E-utilities
+input/inventory.csv	record_unit	string	geo_gsm_record	Unit of enumeration for numeric specimen counts
+input/inventory.csv	geo_n_samples	integer	>=0	Machine-readable integer GEO GSM sample count verified against live GEO
+input/labels/GSE183653_choudhury_labels.tsv	dataset	string	GEO accession	Source GEO cohort identifier
+input/labels/GSE183653_choudhury_labels.tsv	patient_id	string	string or NA	Source patient or tumour identifier
+input/labels/GSE183653_choudhury_labels.tsv	gsm	string	GEO GSM accession	NCBI GEO specimen accession
+input/labels/GSE183653_choudhury_labels.tsv	title	string	free text	Article, conference abstract, or preprint title
+input/labels/GSE183653_choudhury_labels.tsv	choudhury_class	string	Merlin-intact / Immune-enriched / Hypermitotic	Published Choudhury et al. (2022) DNA-methylation group
+input/labels/GSE183653_choudhury_labels.tsv	notes	string	string or NA	Column 'notes' in GSE183653_choudhury_labels.tsv
+input/model_counts.csv	model_id	string	identifier	Short model identifier
+input/model_counts.csv	model_name	string	free text	Full published model name
+input/model_counts.csv	pmid	string	PMID or PPR ID	PubMed or Europe PMC preprint identifier
+input/model_counts.csv	model_type	string	free text	Algorithmic structure and feature cardinality
+input/model_counts.csv	input_type	string	free text	Required molecular input modality
+input/model_counts.csv	feature_list_public	string	Y / P / N	Strict complete predictor feature list publicly retrievable
+input/model_counts.csv	direction_or_coefficients_public	string	Y / P / N	Locked weights/centroids (Y) or directions/source sheets (P) publicly released
+input/model_counts.csv	training_labels_public	string	Y / P / N / NA	Training-cohort target labels aligned to molecular profiles
+input/model_counts.csv	executable_artifact_public	string	Y / P / N	Downloadable local container/package (Y) or hosted web app only (P)
+input/model_counts.csv	source_code_public	string	Y / P / N	Public source-code repository
+input/model_counts.csv	computable_rule_public	string	Y / P / N	Whether scoring rule is computable (Y) or approximable (P) from public files
+input/model_counts.csv	exact_reproduction	string	Y / N	Whether exact Layer-3 local reproduction was verified
+input/model_counts.csv	evidence	string	free text	Audit evidence and verification details
+input/model_counts.csv	source_url	string	URL(s)	Verified source URLs
+input/model_counts.csv	verified_date	string	YYYY-MM-DD	Date of verification
+input/model_counts.csv	v2_matrix_row	string	filename	Traceability marker
+input/model_counts.csv	v1_note	string	free text or NA	Amendment note relative to preliminary v1 coding
+input/model_counts.csv	entry_category	string	categorical	Primary model vs. external validation vs. preprint
+input/model_counts.csv	is_expression_primary	string	Y / N	Whether entry is one of the 6 peer-reviewed bulk-expression primary predictors
+input/natmed34_reconstructed_weights.csv	gene	string	HGNC gene symbol	Canonical HGNC gene symbol
+input/natmed34_reconstructed_weights.csv	mean	float	expression units	Mean expression across n=1,120 Fig1c-e discovery rows
+input/natmed34_reconstructed_weights.csv	sd	float	expression units	Population SD (ddof=0) across n=1,120 Fig1c-e discovery rows
+input/natmed34_reconstructed_weights.csv	weight_on_z	float	regression weight	Reconstructed linear ridge coefficient on z-scored gene expression
+input/natmed34_reconstructed_weights.csv	intercept	float	score units	Reconstructed linear ridge intercept
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	dataset	string	GEO accession	Source GEO cohort identifier
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	patient_id	string	string or NA	Source patient or tumour identifier
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	rna_gsm	string	string or NA	Column 'rna_gsm' in GSE183653xGSE183647_pairing_185.tsv
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	rna_title	string	string or NA	Column 'rna_title' in GSE183653xGSE183647_pairing_185.tsv
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	choudhury_class	categorical	NA in Zone A; Merlin-intact/Immune-enriched/Hypermitotic in Zone B	Paired Choudhury 2022 methylation group (kept NA in Zone-A clinical_master.tsv; joined at runtime from Zone-B upstream file)
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	meth_gsm	string	string or NA	Column 'meth_gsm' in GSE183653xGSE183647_pairing_185.tsv
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	meth_title	string	string or NA	Column 'meth_title' in GSE183653xGSE183647_pairing_185.tsv
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	institution	string	string or NA	Column 'institution' in GSE183653xGSE183647_pairing_185.tsv
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	beta_matrix_column	string	string or NA	Column 'beta_matrix_column' in GSE183653xGSE183647_pairing_185.tsv
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	WHO_grade_meth	integer	integer	Column 'WHO_grade_meth' in GSE183653xGSE183647_pairing_185.tsv
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	age	float	numeric	Column 'age' in GSE183653xGSE183647_pairing_185.tsv
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	sex	integer	integer	Column 'sex' in GSE183653xGSE183647_pairing_185.tsv
+input/pairing/GSE183653xGSE183647_pairing_185.tsv	notes	string	string or NA	Column 'notes' in GSE183653xGSE183647_pairing_185.tsv
+input/patel_s1_linkage.csv	gsm	string	GEO GSM accession	NCBI GEO specimen accession
+input/patel_s1_linkage.csv	specimen	string	specimen label	Original Baylor specimen label in Patel Dataset S1
+input/patel_s1_linkage.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+input/patel_s1_linkage.csv	pathology	string	WHO I / WHO II / WHO III	Histopathological WHO grade label in Patel Dataset S1
+input/patel_s1_linkage.csv	extent_of_resection	string	GTR / STR / NA	Surgical extent of resection in Patel Dataset S1
+input/patel_s1_linkage.csv	recurrence_or_primary_tumour_id	string	Y / N / primary ID	Binary recurrence flag on primary rows or linked primary tumour ID on recurrent rows
+input/patel_s1_linkage.csv	recurrence_number	string	integer or empty	Recurrence sequence number for recurrent specimens
+input/patel_s1_linkage.csv	interval_months	string	months or text	Recorded interval in months (or text 'none'/'unknown') for recurrent specimens
+input/probast_appraisal.csv	model_id	string	identifier	Short model identifier matching model_counts.csv
+input/probast_appraisal.csv	model_name	string	free text	Model name
+input/probast_appraisal.csv	participants	string	Low / High / Unclear	PROBAST Domain 1 (Participants) risk of bias
+input/probast_appraisal.csv	predictors	string	Low / High / Unclear	PROBAST Domain 2 (Predictors) risk of bias
+input/probast_appraisal.csv	outcome	string	Low / High / Unclear	PROBAST Domain 3 (Outcome) risk of bias
+input/probast_appraisal.csv	analysis	string	Low / High / Unclear	PROBAST Domain 4 (Analysis) risk of bias
+input/probast_appraisal.csv	overall	string	Low / High / Unclear	Overall PROBAST risk-of-bias judgement (single reviewer)
+input/probast_appraisal.csv	primary_reason	string	free text	Primary methodological rationale for domain judgements
+input/probast_appraisal.csv	source_url	string	URL	Source publication or repository URL
+input/probast_appraisal.csv	verified_date	string	YYYY-MM-DD	Date appraised
+input/probast_appraisal.csv	entry_category	string	categorical	Primary model vs. validation vs. preprint
+input/probast_appraisal.csv	study_design_scope	string	categorical	Original study intent (clinical prediction model vs. biological subtype classifier vs. exploratory continuum)
+input/probast_appraisal.csv	applicability_concern	string	Low / High / Unclear	Overall PROBAST applicability concern for clinical prognosis deployment
+input/probast_appraisal.csv	applicability_participants	string	Low / High / Unclear	PROBAST applicability concern: Participants domain
+input/probast_appraisal.csv	applicability_predictors	string	Low / High / Unclear	PROBAST applicability concern: Predictors domain
+input/probast_appraisal.csv	applicability_outcome	string	Low / High / Unclear	PROBAST applicability concern: Outcome domain
+input/probast_appraisal.csv	probast_scope_note	string	free text	Explicit flag separating clinical prediction models from non-CPM biological/exploratory studies
+input/SCREENING_LOG.csv	stage	string	categorical	PRISMA-informed screening stage key
+input/SCREENING_LOG.csv	label	string	free text	Human-readable screening stage description
+input/SCREENING_LOG.csv	count	integer	>=0	Record or report count at this stage
+input/SEARCH_LOG.csv	query_id	string	P1, E1-E7	Structured literature query identifier
+input/SEARCH_LOG.csv	database	string	PubMed / Europe PMC	Searched bibliographic database
+input/SEARCH_LOG.csv	date_filter_applied	string	date window	Applied publication-date filter
+input/SEARCH_LOG.csv	exact_query	string	Boolean query string	Verbatim field-qualified query syntax executed
+input/SEARCH_LOG.csv	executed_date	string	YYYY-MM-DD	Date query was executed
+input/SEARCH_LOG.csv	raw_hits	integer	>=0	Pre-deduplication hit count returned
+input/SEARCH_LOG.csv	notes	string	free text	Index overlap or snapshot drift notes
+input/SEARCH_RECORDS.csv	record_key	string	PMID:<id> or <src>:<id>	Canonical deduplicated record key in SEARCH_RECORDS.csv
+input/SEARCH_RECORDS.csv	has_pmid	string	Y / N	Whether the record has a PubMed identifier (Y = 448, N = 78)
+input/SEARCH_RECORDS.csv	pmid	string	PubMed ID or empty	PubMed identifier if indexed in MEDLINE/PubMed
+input/SEARCH_RECORDS.csv	pmcid	string	PMC ID or empty	PubMed Central identifier if available
+input/SEARCH_RECORDS.csv	epmc_source	string	MED / PMC / PPR	Europe PMC / PubMed source database code
+input/SEARCH_RECORDS.csv	epmc_id	string	source record ID	Database-specific record identifier
+input/SEARCH_RECORDS.csv	doi	string	DOI or empty	Digital Object Identifier if available
+input/SEARCH_RECORDS.csv	pub_year	string	YYYY or empty	Publication or preprint year
+input/SEARCH_RECORDS.csv	databases	string	semicolon-delimited	Databases returning the record (PubMed, EuropePMC)
+input/SEARCH_RECORDS.csv	matched_queries	string	semicolon-delimited	Query IDs from SEARCH_LOG.csv matching the record (P1, E1-E7)
+input/SEARCH_RECORDS.csv	n_query_hits	integer	>=1	Total number of raw query hits matched by this record (sums to 664 across 526 rows)
+input/SEARCH_RECORDS.csv	title	string	free text	Article, conference abstract, or preprint title
+results/baylor_primary_sensitivity.csv	analysis	string	string or NA	Column 'analysis' in baylor_primary_sensitivity.csv
+results/baylor_primary_sensitivity.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/baylor_primary_sensitivity.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/baylor_primary_sensitivity.csv	ci_method	string	ordinary_bootstrap / stratified_bootstrap / specimen_bootstrap / patient_cluster_9_bootstrap / point_only	Resampling unit for 95% CI
+results/baylor_primary_sensitivity.csv	n	integer	specimens	Number of analysed specimens
+results/baylor_primary_sensitivity.csv	events	integer	events	Number of positive outcome events
+results/baylor_primary_sensitivity.csv	auc	float	[0, 1]	Area under the ROC curve
+results/baylor_primary_sensitivity.csv	auc_lo	float	[0, 1]	Lower 95% bootstrap confidence bound for AUC
+results/baylor_primary_sensitivity.csv	auc_hi	float	[0, 1]	Upper 95% bootstrap confidence bound for AUC
+results/baylor_primary_sensitivity.csv	mean_pred	float	[0, 1]	Mean predicted event probability
+results/baylor_primary_sensitivity.csv	oe	float	>=0	Observed-to-expected ratio (sum y / sum p)
+results/baylor_primary_sensitivity.csv	citl	float	log-odds	Fixed-slope calibration-in-the-large intercept (ideal = 0)
+results/baylor_primary_sensitivity.csv	slope	float	dimensionless	Logistic calibration slope on logit(p) (ideal = 1)
+results/baylor_primary_sensitivity.csv	brier	float	[0, 1]	Brier score mean squared probability error (lower is better)
+results/baylor_single_gene_mechanisms.csv	gene	string	HGNC gene symbol	Canonical HGNC gene symbol
+results/baylor_single_gene_mechanisms.csv	signed_direction	categorical	+ or -	Published risk-increasing (+) or risk-decreasing (-) gene direction
+results/baylor_single_gene_mechanisms.csv	locus_role	string	free text	Chromosomal locus and biological/signature role
+results/baylor_single_gene_mechanisms.csv	baylor_primary_grade_auc	float	[0, 1]	Single-gene signed WHO-grade AUC on Baylor primaries (n=145)
+results/baylor_single_gene_mechanisms.csv	baylor_primary_rec_auc	float	[0, 1]	Single-gene signed untimed binary recurrence AUC on Baylor primaries (n=145)
+results/baylor_single_gene_mechanisms.csv	rec_minus_grade	float	[-1, 1]	Single-gene recurrence AUC minus WHO-grade AUC
+results/baylor_two_endpoint_paired_delta.csv	endpoint	string	string or NA	Column 'endpoint' in baylor_two_endpoint_paired_delta.csv
+results/baylor_two_endpoint_paired_delta.csv	comparison	string	string or NA	Column 'comparison' in baylor_two_endpoint_paired_delta.csv
+results/baylor_two_endpoint_paired_delta.csv	delta_auc	float	[-1, 1]	Paired difference in AUC (first minus second model)
+results/baylor_two_endpoint_paired_delta.csv	lo	float	numeric	Lower 95% bootstrap confidence bound
+results/baylor_two_endpoint_paired_delta.csv	hi	float	numeric	Upper 95% bootstrap confidence bound
+results/baylor_two_endpoint_paired_delta.csv	p_two_sided	float	(0, 1]	Two-sided Phipson-Smyth empirical bootstrap p value
+results/baylor_two_endpoint_paired_delta.csv	p_delong	float	[0, 1]	Two-sided exact DeLong p-value for paired AUC difference
+results/baylor_two_endpoint_reconciliation.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/baylor_two_endpoint_reconciliation.csv	n_primary	integer	integer	Column 'n_primary' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	grade_events	integer	integer	Column 'grade_events' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	grade_auc	float	numeric	Column 'grade_auc' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	grade_auc_lo	float	numeric	Lower 95% confidence bound for grade_auc in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	grade_auc_hi	float	numeric	Upper 95% confidence bound for grade_auc in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	recurrence_events	integer	integer	Column 'recurrence_events' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	recurrence_auc	float	numeric	Column 'recurrence_auc' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	recurrence_auc_lo	float	numeric	Lower 95% confidence bound for recurrence_auc in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	recurrence_auc_hi	float	numeric	Upper 95% confidence bound for recurrence_auc in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	auc_drop_grade_minus_rec	float	numeric	Column 'auc_drop_grade_minus_rec' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	rec_unadj_or_per_sd	float	numeric	Column 'rec_unadj_or_per_sd' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	rec_unadj_p	float	numeric	Statistical p value (rec_unadj_p) in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	rec_grade_adj_or_per_sd	float	numeric	Column 'rec_grade_adj_or_per_sd' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	rec_grade_adj_or_lo	float	numeric	Lower 95% confidence bound for rec_grade_adj_or in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	rec_grade_adj_or_hi	float	numeric	Upper 95% confidence bound for rec_grade_adj_or in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	rec_grade_adj_p	float	numeric	Statistical p value (rec_grade_adj_p) in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	n_eor_known	integer	>= 0	Number of Baylor primary tumours with known extent of resection (GTR/STR; n=144)
+results/baylor_two_endpoint_reconciliation.csv	rec_grade_eor_adj_or_per_sd	float	> 0	Odds ratio per 1-SD score increase for untimed recurrence adjusted jointly for WHO grade and EOR (STR vs GTR)
+results/baylor_two_endpoint_reconciliation.csv	rec_grade_eor_adj_or_lo	float	> 0	Lower 95% Wald CI bound for grade+EOR-adjusted recurrence OR
+results/baylor_two_endpoint_reconciliation.csv	rec_grade_eor_adj_or_hi	float	> 0	Upper 95% Wald CI bound for grade+EOR-adjusted recurrence OR
+results/baylor_two_endpoint_reconciliation.csv	rec_grade_eor_adj_p	float	[0, 1]	Two-sided Wald p-value for grade+EOR-adjusted recurrence OR
+results/baylor_two_endpoint_reconciliation.csv	eor_str_vs_gtr_or	float	> 0	Odds ratio for subtotal resection (STR) vs gross total resection (GTR) in the joint recurrence model
+results/baylor_two_endpoint_reconciliation.csv	eor_str_vs_gtr_p	float	[0, 1]	Two-sided Wald p-value for STR vs GTR in the joint recurrence model
+results/baylor_two_endpoint_reconciliation.csv	discovery_rec_pct	float	[0, 100]	Untimed binary recurrence percentage in Baylor Discovery primaries (n=97)
+results/baylor_two_endpoint_reconciliation.csv	validation_rec_pct	float	[0, 100]	Untimed binary recurrence percentage in Baylor Validation primaries (n=48)
+results/baylor_two_endpoint_reconciliation.csv	who_g1_n	integer	integer	Column 'who_g1_n' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	who_g1_events	integer	integer	Column 'who_g1_events' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	who_g1_rec_auc	float	numeric	Column 'who_g1_rec_auc' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	who_g1_gtr_n	integer	integer	Column 'who_g1_gtr_n' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	who_g1_gtr_events	integer	integer	Column 'who_g1_gtr_events' in baylor_two_endpoint_reconciliation.csv
+results/baylor_two_endpoint_reconciliation.csv	who_g1_gtr_rec_auc	float	numeric	Column 'who_g1_gtr_rec_auc' in baylor_two_endpoint_reconciliation.csv
+results/baylor_zcos_overlap_sensitivity.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/baylor_zcos_overlap_sensitivity.csv	ci_method	string	ordinary_bootstrap / stratified_bootstrap / specimen_bootstrap / patient_cluster_9_bootstrap / point_only	Resampling unit for 95% CI
+results/baylor_zcos_overlap_sensitivity.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/baylor_zcos_overlap_sensitivity.csv	n	integer	specimens	Number of analysed specimens
+results/baylor_zcos_overlap_sensitivity.csv	n_G23	integer	integer	Column 'n_G23' in baylor_zcos_overlap_sensitivity.csv
+results/baylor_zcos_overlap_sensitivity.csv	g23_pct	float	[0, 100]	Percentage of WHO grade 2/3 tumours in stratum
+results/baylor_zcos_overlap_sensitivity.csv	n_rec	integer	>= 0	Number of untimed binary recurrence events in stratum
+results/baylor_zcos_overlap_sensitivity.csv	rec_pct	float	[0, 100]	Untimed binary recurrence percentage in stratum
+results/baylor_zcos_overlap_sensitivity.csv	n_in_gse189672	integer	>= 0	Number of specimens in stratum overlapping Bayley GSE189672 by exact GEO title
+results/baylor_zcos_overlap_sensitivity.csv	auc	float	[0, 1]	Area under the ROC curve
+results/baylor_zcos_overlap_sensitivity.csv	ci95_lo	float	numeric	Lower 95% confidence bound
+results/baylor_zcos_overlap_sensitivity.csv	ci95_hi	float	numeric	Upper 95% confidence bound
+results/controlled_casemix_shift.csv	scenario_id	string	string or NA	Column 'scenario_id' in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	scenario_label	string	string or NA	Column 'scenario_label' in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	train_prev	float	numeric	Column 'train_prev' in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	test_prev	float	numeric	Column 'test_prev' in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	bayes_prior_shift_logit	float	numeric	Column 'bayes_prior_shift_logit' in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/controlled_casemix_shift.csv	normalization	string	within_cohort_z / fixed_ref_z	Standardization protocol applied to test cohort
+results/controlled_casemix_shift.csv	n_splits	integer	integer	Column 'n_splits' in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	mean_pred_median	float	numeric	Column 'mean_pred_median' in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	oe_median	float	numeric	Column 'oe_median' in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	oe_iqr_lo	float	numeric	Lower 95% confidence bound for oe_iqr in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	oe_iqr_hi	float	numeric	Upper 95% confidence bound for oe_iqr in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	citl_median	float	numeric	Column 'citl_median' in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	citl_iqr_lo	float	numeric	Lower 95% confidence bound for citl_iqr in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	citl_iqr_hi	float	numeric	Upper 95% confidence bound for citl_iqr in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	slope_median	float	numeric	Column 'slope_median' in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	brier_median	float	numeric	Column 'brier_median' in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	brier_iqr_lo	float	numeric	Lower 95% confidence bound for brier_iqr in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	brier_iqr_hi	float	numeric	Upper 95% confidence bound for brier_iqr in controlled_casemix_shift.csv
+results/controlled_casemix_shift.csv	auc_median	float	numeric	Column 'auc_median' in controlled_casemix_shift.csv
+results/controlled_casemix_shift_draws.csv	scenario_id	string	string or NA	Column 'scenario_id' in controlled_casemix_shift_draws.csv
+results/controlled_casemix_shift_draws.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/controlled_casemix_shift_draws.csv	normalization	string	within_cohort_z / fixed_ref_z	Standardization protocol applied to test cohort
+results/controlled_casemix_shift_draws.csv	replicate	integer	integer	Column 'replicate' in controlled_casemix_shift_draws.csv
+results/controlled_casemix_shift_draws.csv	mean_pred	float	[0, 1]	Mean predicted event probability
+results/controlled_casemix_shift_draws.csv	auc	float	[0, 1]	Area under the ROC curve
+results/controlled_casemix_shift_draws.csv	oe	float	>=0	Observed-to-expected ratio (sum y / sum p)
+results/controlled_casemix_shift_draws.csv	citl	float	log-odds	Fixed-slope calibration-in-the-large intercept (ideal = 0)
+results/controlled_casemix_shift_draws.csv	slope	float	dimensionless	Logistic calibration slope on logit(p) (ideal = 1)
+results/controlled_casemix_shift_draws.csv	brier	float	[0, 1]	Brier score mean squared probability error (lower is better)
+results/cross_modal_summary.csv	n_gse183653	integer	integer	Column 'n_gse183653' in cross_modal_summary.csv
+results/cross_modal_summary.csv	n_hypermitotic	integer	integer	Column 'n_hypermitotic' in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_kw_stat	float	numeric	Column 'mp_kw_stat' in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_kw_p	float	numeric	Statistical p value (mp_kw_p) in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_med_merlin	float	numeric	Column 'mp_med_merlin' in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_med_immune	float	numeric	Column 'mp_med_immune' in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_med_hyper	float	numeric	Column 'mp_med_hyper' in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_hyper_auc_py	float	numeric	Column 'mp_hyper_auc_py' in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_hyper_auc_r_gsva	float	numeric	Column 'mp_hyper_auc_r_gsva' in cross_modal_summary.csv
+results/cross_modal_summary.csv	morshed11_hyper_auc	float	[0, 1]	Benchmark AUC of Morshed11_P for Hypermitotic methylation group in GSE183653 (n=185)
+results/cross_modal_summary.csv	morshed11_g1_hyper_auc	float	[0, 1]	Benchmark AUC of Morshed11_P for Hypermitotic group within WHO grade 1 GSE183653 (n=86)
+results/cross_modal_summary.csv	mp_g1_n	integer	integer	Column 'mp_g1_n' in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_g1_hyper_n	integer	integer	Column 'mp_g1_hyper_n' in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_g1_kw_stat	float	numeric	Column 'mp_g1_kw_stat' in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_g1_kw_p	float	numeric	Statistical p value (mp_g1_kw_p) in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_g1_hyper_auc	float	numeric	Column 'mp_g1_hyper_auc' in cross_modal_summary.csv
+results/cross_modal_summary.csv	mp_g1_max_dunn_bh_p	float	numeric	Statistical p value (mp_g1_max_dunn_bh_p) in cross_modal_summary.csv
+results/cross_modal_summary.csv	niche_kw_stat	float	numeric	Column 'niche_kw_stat' in cross_modal_summary.csv
+results/cross_modal_summary.csv	niche_kw_p	float	numeric	Statistical p value (niche_kw_p) in cross_modal_summary.csv
+results/cross_modal_summary.csv	niche_med_merlin	float	numeric	Column 'niche_med_merlin' in cross_modal_summary.csv
+results/cross_modal_summary.csv	niche_med_immune	float	numeric	Column 'niche_med_immune' in cross_modal_summary.csv
+results/cross_modal_summary.csv	niche_med_hyper	float	numeric	Column 'niche_med_hyper' in cross_modal_summary.csv
+results/cross_modal_summary.csv	niche_hyper_auc_raw_py	float	numeric	Column 'niche_hyper_auc_raw_py' in cross_modal_summary.csv
+results/cross_modal_summary.csv	niche_hyper_auc_py	float	numeric	Column 'niche_hyper_auc_py' in cross_modal_summary.csv
+results/cross_modal_summary.csv	niche_orientation	string	string or NA	Column 'niche_orientation' in cross_modal_summary.csv
+results/ed3_overlap_sensitivity.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/ed3_overlap_sensitivity.csv	ci_method	string	ordinary_bootstrap / stratified_bootstrap / specimen_bootstrap / patient_cluster_9_bootstrap / point_only	Resampling unit for 95% CI
+results/ed3_overlap_sensitivity.csv	n	integer	specimens	Number of analysed specimens
+results/ed3_overlap_sensitivity.csv	n_G1	integer	integer	Column 'n_G1' in ed3_overlap_sensitivity.csv
+results/ed3_overlap_sensitivity.csv	n_G23	integer	integer	Column 'n_G23' in ed3_overlap_sensitivity.csv
+results/ed3_overlap_sensitivity.csv	median_best_r_33g	float	numeric	Column 'median_best_r_33g' in ed3_overlap_sensitivity.csv
+results/ed3_overlap_sensitivity.csv	median_zcos_33g	float	numeric	Column 'median_zcos_33g' in ed3_overlap_sensitivity.csv
+results/ed3_overlap_sensitivity.csv	auc_natmed34	float	numeric	Column 'auc_natmed34' in ed3_overlap_sensitivity.csv
+results/ed3_overlap_sensitivity.csv	ci95_lo	float	numeric	Lower 95% confidence bound
+results/ed3_overlap_sensitivity.csv	ci95_hi	float	numeric	Upper 95% confidence bound
+results/fixed_reference_calibration.csv	transfer_id	string	identifier	Deterministic calibration transfer pair identifier
+results/fixed_reference_calibration.csv	description	string	free text	Human-readable description of file or column
+results/fixed_reference_calibration.csv	train_cohort	string	string or NA	Column 'train_cohort' in fixed_reference_calibration.csv
+results/fixed_reference_calibration.csv	test_cohort	string	string or NA	Column 'test_cohort' in fixed_reference_calibration.csv
+results/fixed_reference_calibration.csv	train_n	integer	integer	Column 'train_n' in fixed_reference_calibration.csv
+results/fixed_reference_calibration.csv	train_prev	float	numeric	Column 'train_prev' in fixed_reference_calibration.csv
+results/fixed_reference_calibration.csv	test_n	integer	integer	Column 'test_n' in fixed_reference_calibration.csv
+results/fixed_reference_calibration.csv	test_prev	float	numeric	Column 'test_prev' in fixed_reference_calibration.csv
+results/fixed_reference_calibration.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/fixed_reference_calibration.csv	n_common_genes	integer	integer	Column 'n_common_genes' in fixed_reference_calibration.csv
+results/fixed_reference_calibration.csv	normalization	string	within_cohort_z / fixed_ref_z	Standardization protocol applied to test cohort
+results/fixed_reference_calibration.csv	mean_pred	float	[0, 1]	Mean predicted event probability
+results/fixed_reference_calibration.csv	auc	float	[0, 1]	Area under the ROC curve
+results/fixed_reference_calibration.csv	oe	float	>=0	Observed-to-expected ratio (sum y / sum p)
+results/fixed_reference_calibration.csv	citl	float	log-odds	Fixed-slope calibration-in-the-large intercept (ideal = 0)
+results/fixed_reference_calibration.csv	slope	float	dimensionless	Logistic calibration slope on logit(p) (ideal = 1)
+results/fixed_reference_calibration.csv	brier	float	[0, 1]	Brier score mean squared probability error (lower is better)
+results/fixed_reference_calibration_ci.csv	transfer_id	string	identifier	Deterministic calibration transfer pair identifier
+results/fixed_reference_calibration_ci.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/fixed_reference_calibration_ci.csv	normalization	string	within_cohort_z / fixed_ref_z	Standardization protocol applied to test cohort
+results/fixed_reference_calibration_ci.csv	ci_method	string	ordinary_bootstrap / stratified_bootstrap / specimen_bootstrap / patient_cluster_9_bootstrap / point_only	Resampling unit for 95% CI
+results/fixed_reference_calibration_ci.csv	n_valid_resamples	integer	integer	Column 'n_valid_resamples' in fixed_reference_calibration_ci.csv
+results/fixed_reference_calibration_ci.csv	n_valid_slopes	integer	>= 0	Number of bootstrap resamples with non-separated MLE logistic calibration slopes
+results/fixed_reference_calibration_ci.csv	pct_slopes_separated	float	[0, 100]	Percentage of bootstrap resamples excluded from MLE slope CI due to quasi-complete separation
+results/fixed_reference_calibration_ci.csv	auc	float	[0, 1]	Area under the ROC curve
+results/fixed_reference_calibration_ci.csv	auc_lo	float	[0, 1]	Lower 95% bootstrap confidence bound for AUC
+results/fixed_reference_calibration_ci.csv	auc_hi	float	[0, 1]	Upper 95% bootstrap confidence bound for AUC
+results/fixed_reference_calibration_ci.csv	oe	float	>=0	Observed-to-expected ratio (sum y / sum p)
+results/fixed_reference_calibration_ci.csv	oe_lo	float	>=0	Lower 95% CI bound for O:E
+results/fixed_reference_calibration_ci.csv	oe_hi	float	>=0	Upper 95% CI bound for O:E
+results/fixed_reference_calibration_ci.csv	citl	float	log-odds	Fixed-slope calibration-in-the-large intercept (ideal = 0)
+results/fixed_reference_calibration_ci.csv	citl_lo	float	log-odds	Lower 95% CI bound for CITL
+results/fixed_reference_calibration_ci.csv	citl_hi	float	log-odds	Upper 95% CI bound for CITL
+results/fixed_reference_calibration_ci.csv	slope	float	dimensionless	Logistic calibration slope on logit(p) (ideal = 1)
+results/fixed_reference_calibration_ci.csv	slope_lo	float	dimensionless	Lower 95% CI bound for calibration slope
+results/fixed_reference_calibration_ci.csv	slope_hi	float	dimensionless	Upper 95% CI bound for calibration slope
+results/fixed_reference_calibration_ci.csv	firth_slope	float	real	Firth Jeffreys-prior penalized logistic calibration slope (finite under separation)
+results/fixed_reference_calibration_ci.csv	firth_slope_lo	float	real	Lower 95% bootstrap CI bound for Firth penalized calibration slope
+results/fixed_reference_calibration_ci.csv	firth_slope_hi	float	real	Upper 95% bootstrap CI bound for Firth penalized calibration slope
+results/fixed_reference_calibration_ci.csv	brier	float	[0, 1]	Brier score mean squared probability error (lower is better)
+results/fixed_reference_calibration_ci.csv	brier_lo	float	[0, 1]	Lower 95% CI bound for Brier score
+results/fixed_reference_calibration_ci.csv	brier_hi	float	[0, 1]	Upper 95% CI bound for Brier score
+results/grade_metrics.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/grade_metrics.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/grade_metrics.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/grade_metrics.csv	n	integer	specimens	Number of analysed specimens
+results/grade_metrics.csv	high_grade	integer	specimens	Number of WHO grade 2/3 tumours
+results/grade_metrics.csv	obs_prev	float	[0, 1]	Observed event prevalence
+results/grade_metrics.csv	mean_pred	float	[0, 1]	Mean predicted event probability
+results/grade_metrics.csv	auc	float	[0, 1]	Area under the ROC curve
+results/grade_metrics.csv	auc_lo	float	[0, 1]	Lower 95% bootstrap confidence bound for AUC
+results/grade_metrics.csv	auc_hi	float	[0, 1]	Upper 95% bootstrap confidence bound for AUC
+results/grade_metrics.csv	oe	float	>=0	Observed-to-expected ratio (sum y / sum p)
+results/grade_metrics.csv	oe_lo	float	>=0	Lower 95% CI bound for O:E
+results/grade_metrics.csv	oe_hi	float	>=0	Upper 95% CI bound for O:E
+results/grade_metrics.csv	citl	float	log-odds	Fixed-slope calibration-in-the-large intercept (ideal = 0)
+results/grade_metrics.csv	citl_lo	float	log-odds	Lower 95% CI bound for CITL
+results/grade_metrics.csv	citl_hi	float	log-odds	Upper 95% CI bound for CITL
+results/grade_metrics.csv	slope	float	dimensionless	Logistic calibration slope on logit(p) (ideal = 1)
+results/grade_metrics.csv	slope_lo	float	dimensionless	Lower 95% CI bound for calibration slope
+results/grade_metrics.csv	slope_hi	float	dimensionless	Upper 95% CI bound for calibration slope
+results/grade_metrics.csv	brier	float	[0, 1]	Brier score mean squared probability error (lower is better)
+results/grade_metrics.csv	brier_lo	float	[0, 1]	Lower 95% CI bound for Brier score
+results/grade_metrics.csv	brier_hi	float	[0, 1]	Upper 95% CI bound for Brier score
+results/gse16181_survival.csv	cohort_version	string	string or NA	Column 'cohort_version' in gse16181_survival.csv
+results/gse16181_survival.csv	n	integer	specimens	Number of analysed specimens
+results/gse16181_survival.csv	n_G1	integer	integer	Column 'n_G1' in gse16181_survival.csv
+results/gse16181_survival.csv	events_G1	integer	integer	Column 'events_G1' in gse16181_survival.csv
+results/gse16181_survival.csv	n_G23	integer	integer	Column 'n_G23' in gse16181_survival.csv
+results/gse16181_survival.csv	events_G23	integer	integer	Column 'events_G23' in gse16181_survival.csv
+results/gse16181_survival.csv	n_events	integer	integer	Column 'n_events' in gse16181_survival.csv
+results/gse16181_survival.csv	rev_km_median_followup_yr	float	numeric	Column 'rev_km_median_followup_yr' in gse16181_survival.csv
+results/gse16181_survival.csv	logrank_p	float	numeric	Statistical p value (logrank_p) in gse16181_survival.csv
+results/gse16181_survival.csv	HR	float	numeric	Column 'HR' in gse16181_survival.csv
+results/gse16181_survival.csv	HR_ci95_lo	float	numeric	Lower 95% confidence bound for HR_ci95 in gse16181_survival.csv
+results/gse16181_survival.csv	HR_ci95_hi	float	numeric	Upper 95% confidence bound for HR_ci95 in gse16181_survival.csv
+results/gse16181_survival.csv	cox_p	float	numeric	Statistical p value (cox_p) in gse16181_survival.csv
+results/gse16181_survival.csv	c_index_apparent	float	numeric	Column 'c_index_apparent' in gse16181_survival.csv
+results/gse16181_survival.csv	c_index_ci95_lo	float	[0, 1]	Lower 95% bootstrap CI bound (500 resamples) for apparent Harrell C-index
+results/gse16181_survival.csv	c_index_ci95_hi	float	[0, 1]	Upper 95% bootstrap CI bound (500 resamples) for apparent Harrell C-index
+results/joint_calibrator_bootstrap.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/joint_calibrator_bootstrap.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/joint_calibrator_bootstrap.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/joint_calibrator_bootstrap.csv	n_joint_resamples	integer	> 0	Number of valid joint calibrator+test bootstrap resamples
+results/joint_calibrator_bootstrap.csv	n_valid_joint_slopes	integer	> 0	Number of non-separated joint bootstrap calibration slopes
+results/joint_calibrator_bootstrap.csv	oe	float	>=0	Observed-to-expected ratio (sum y / sum p)
+results/joint_calibrator_bootstrap.csv	oe_joint_lo	float	> 0	Lower 95% joint calibrator+test bootstrap CI bound for O:E
+results/joint_calibrator_bootstrap.csv	oe_joint_hi	float	> 0	Upper 95% joint calibrator+test bootstrap CI bound for O:E
+results/joint_calibrator_bootstrap.csv	citl	float	log-odds	Fixed-slope calibration-in-the-large intercept (ideal = 0)
+results/joint_calibrator_bootstrap.csv	citl_joint_lo	float	real	Lower 95% joint calibrator+test bootstrap CI bound for CITL
+results/joint_calibrator_bootstrap.csv	citl_joint_hi	float	real	Upper 95% joint calibrator+test bootstrap CI bound for CITL
+results/joint_calibrator_bootstrap.csv	slope	float	dimensionless	Logistic calibration slope on logit(p) (ideal = 1)
+results/joint_calibrator_bootstrap.csv	slope_cond_lo	float	real	Lower 95% conditional (frozen calibrator) bootstrap CI bound for calibration slope
+results/joint_calibrator_bootstrap.csv	slope_cond_hi	float	real	Upper 95% conditional (frozen calibrator) bootstrap CI bound for calibration slope
+results/joint_calibrator_bootstrap.csv	slope_joint_lo	float	real	Lower 95% joint calibrator+test bootstrap CI bound for calibration slope
+results/joint_calibrator_bootstrap.csv	slope_joint_hi	float	real	Upper 95% joint calibrator+test bootstrap CI bound for calibration slope
+results/joint_calibrator_bootstrap.csv	brier	float	[0, 1]	Brier score mean squared probability error (lower is better)
+results/joint_calibrator_bootstrap.csv	brier_joint_lo	float	[0, 1]	Lower 95% joint calibrator+test bootstrap CI bound for Brier score
+results/joint_calibrator_bootstrap.csv	brier_joint_hi	float	[0, 1]	Upper 95% joint calibrator+test bootstrap CI bound for Brier score
+results/layer2_c_grid_sensitivity.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/layer2_c_grid_sensitivity.csv	n_genes	integer	> 0	Number of signature genes present in training arrays for Layer-2 ridge panel
+results/layer2_c_grid_sensitivity.csv	C	float	{0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0}	Inverse L2 ridge regularization constant C evaluated in 5x5 repeated stratified CV
+results/layer2_c_grid_sensitivity.csv	mean_cv5x5_auc	float	[0, 1]	Mean 5x5 repeated stratified CV AUC using strict fold-internal per-cohort z-scoring
+results/layer2_c_grid_sensitivity.csv	sd_cv5x5_auc	float	>= 0	SD of fold AUCs across 25 CV folds
+results/layer2_c_grid_sensitivity.csv	baylor_all_auc	float	[0, 1]	External AUC on GSE136661 all specimens (n=160)
+results/layer2_c_grid_sensitivity.csv	baylor_primary_auc	float	[0, 1]	External AUC on GSE136661 primary tumours (n=145)
+results/layer2_c_grid_sensitivity.csv	ucsf_all_auc	float	[0, 1]	External AUC on GSE183653 all specimens (n=185)
+results/layer2_c_grid_sensitivity.csv	is_panel_cv_optimal	boolean	True / False	Whether regularization constant C maximised strict fold-internal 5x5 CV AUC for that panel
+results/meningioma_biology_controls.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/meningioma_biology_controls.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/meningioma_biology_controls.csv	n	integer	specimens	Number of analysed specimens
+results/meningioma_biology_controls.csv	events	integer	events	Number of positive outcome events
+results/meningioma_biology_controls.csv	morshed11_auc	float	[0, 1]	WHO-grade AUC of Morshed11_P in specified cohort/stratum
+results/meningioma_biology_controls.csv	prolif30_auc	float	[0, 1]	WHO-grade AUC of 0-overlap PROLIF30 metagene
+results/meningioma_biology_controls.csv	ext0ov_prolif30_arm_auc	float	[0, 1]	WHO-grade AUC of strictly 0-overlap external baseline combining PROLIF30 (+) minus 15-gene chr1p/6q/14q expression proxy (-)
+results/meningioma_biology_controls.csv	delta_morshed_minus_ext0ov	float	[-1, 1]	Paired AUC difference Morshed11_P minus strictly 0-overlap PROLIF30 + external chr1p/6q/14q baseline
+results/meningioma_biology_controls.csv	p_delong_ext0ov	float	[0, 1]	Exact DeLong two-sided p-value comparing Morshed11_P vs strictly 0-overlap PROLIF30 + external chr1p/6q/14q baseline
+results/meningioma_biology_controls.csv	r2_morshed_by_ext0ov	float	[0, 1]	OLS R-squared of Morshed11_P explained by strictly 0-overlap PROLIF30 + external chr1p/6q/14q proxies
+results/meningioma_biology_controls.csv	morshed_resid_ext0ov_auc	float	[0, 1]	WHO-grade AUC of Morshed11_P residualised on strictly 0-overlap PROLIF30 + external chr1p/6q/14q proxies
+results/meningioma_biology_controls.csv	morshed_resid_ext0ov_mw_p	float	[0, 1]	Two-sided Mann-Whitney U p-value for strictly 0-overlap external-axis-residualised Morshed11_P
+results/meningioma_biology_controls.csv	r2_morshed_by_ext0ov_plus_pgr	float	[0, 1]	OLS R-squared of Morshed11_P explained by strictly 0-overlap PROLIF30 + external chr1p/6q/14q proxies plus clinical IHC marker PGR
+results/meningioma_biology_controls.csv	morshed_resid_ext0ov_plus_pgr_auc	float	[0, 1]	WHO-grade AUC of Morshed11_P residualised on strictly 0-overlap PROLIF30 + external chr1p/6q/14q proxies plus PGR
+results/meningioma_biology_controls.csv	morshed_resid_ext0ov_plus_pgr_mw_p	float	[0, 1]	Two-sided Mann-Whitney U p-value for 0-overlap external + PGR residualised Morshed11_P
+results/meningioma_biology_controls.csv	neg_pgr_auc	float	[0, 1]	WHO-grade AUC of negated PGR expression (-z_PGR)
+results/meningioma_biology_controls.csv	mki67_minus_pgr_auc	float	[0, 1]	WHO-grade AUC of 2-gene classic neuropathology baseline (z_MKI67 - z_PGR)
+results/meningioma_biology_controls.csv	prolif30_minus_pgr_auc	float	[0, 1]	WHO-grade AUC of z_PROLIF30 - z_PGR baseline
+results/meningioma_biology_controls.csv	classic_5g_mki67_pgr_1p6q14q_auc	float	[0, 1]	WHO-grade AUC of 5-gene classic meningioma baseline (MKI67 minus mean of PGR, LINC02593 [1p], ARID1B [6q], TMEM30B [14q])
+results/meningioma_biology_controls.csv	delta_morshed_minus_mki67_pgr	float	[-1, 1]	Paired AUC difference Morshed11_P minus MKI67 - PGR
+results/meningioma_biology_controls.csv	p_delong_mki67_pgr	float	[0, 1]	Exact DeLong two-sided p-value comparing Morshed11_P vs MKI67 - PGR
+results/meningioma_biology_controls.csv	delta_morshed_minus_5g_cnv	float	[-1, 1]	Paired AUC difference Morshed11_P minus 5-gene classic meningioma baseline
+results/meningioma_biology_controls.csv	p_delong_5g_cnv	float	[0, 1]	Exact DeLong two-sided p-value comparing Morshed11_P vs 5-gene classic baseline
+results/meningioma_biology_controls.csv	r2_morshed_by_prolif30	float	[0, 1]	OLS R-squared of Morshed11_P explained by PROLIF30 alone
+results/meningioma_biology_controls.csv	morshed_resid_prolif30_auc	float	[0, 1]	WHO-grade AUC of Morshed11_P residualised on PROLIF30
+results/meningioma_biology_controls.csv	morshed_resid_prolif30_mw_p	float	[0, 1]	Two-sided Mann-Whitney U p-value for PROLIF30-residualised Morshed11_P
+results/meningioma_biology_controls.csv	r2_morshed_by_prolif30_plus_pgr_1p6q14q	float	[0, 1]	OLS R-squared of Morshed11_P explained jointly by PROLIF30 + PGR + chr1p/6q/14q (LINC02593, TMEM30B, ARID1B, ESR1)
+results/meningioma_biology_controls.csv	morshed_resid_full_bio_auc	float	[0, 1]	WHO-grade AUC of Morshed11_P residualised jointly on PROLIF30 + PGR + chr1p/6q/14q
+results/meningioma_biology_controls.csv	morshed_resid_full_bio_mw_p	float	[0, 1]	Two-sided Mann-Whitney U p-value for full-biology-residualised Morshed11_P
+results/morshed9_l2_random9_control.csv	evaluation_set	string	string or NA	Column 'evaluation_set' in morshed9_l2_random9_control.csv
+results/morshed9_l2_random9_control.csv	n_shared_gene_pool	integer	integer	Column 'n_shared_gene_pool' in morshed9_l2_random9_control.csv
+results/morshed9_l2_random9_control.csv	n_draws	integer	integer	Column 'n_draws' in morshed9_l2_random9_control.csv
+results/morshed9_l2_random9_control.csv	C_reg	float	numeric	Column 'C_reg' in same_rule_l2_comparison.csv
+results/morshed9_l2_random9_control.csv	morshed9_l2_auc	float	numeric	Column 'morshed9_l2_auc' in morshed9_l2_random9_control.csv
+results/morshed9_l2_random9_control.csv	random9_mean	float	numeric	Column 'random9_mean' in morshed9_l2_random9_control.csv
+results/morshed9_l2_random9_control.csv	random9_sd	float	numeric	Column 'random9_sd' in morshed9_l2_random9_control.csv
+results/morshed9_l2_random9_control.csv	random9_median	float	numeric	Column 'random9_median' in morshed9_l2_random9_control.csv
+results/morshed9_l2_random9_control.csv	random9_p95	float	numeric	Column 'random9_p95' in morshed9_l2_random9_control.csv
+results/morshed9_l2_random9_control.csv	morshed9_percentile	float	numeric	Column 'morshed9_percentile' in morshed9_l2_random9_control.csv
+results/morshed9_l2_random9_control.csv	k_exceed	integer	integer	Column 'k_exceed' in morshed9_l2_random9_control.csv
+results/morshed9_l2_random9_control.csv	empirical_p	float	numeric	Statistical p value (empirical_p) in morshed9_l2_random9_control.csv
+results/natmed34_reconstructed_weights_fitted.csv	gene	string	HGNC gene symbol	Canonical HGNC gene symbol
+results/natmed34_reconstructed_weights_fitted.csv	mean	float	expression units	Mean expression across n=1,120 Fig1c-e discovery rows
+results/natmed34_reconstructed_weights_fitted.csv	sd	float	expression units	Population SD (ddof=0) across n=1,120 Fig1c-e discovery rows
+results/natmed34_reconstructed_weights_fitted.csv	weight_on_z	float	regression weight	Reconstructed linear ridge coefficient on z-scored gene expression
+results/natmed34_reconstructed_weights_fitted.csv	intercept	float	score units	Reconstructed linear ridge intercept
+results/negative_control_draws.csv	Olar18_random_set	float	numeric	Column 'Olar18_random_set' in negative_control_draws.csv
+results/negative_control_draws.csv	Olar18_label_perm	float	numeric	Column 'Olar18_label_perm' in negative_control_draws.csv
+results/negative_control_draws.csv	Morshed11_P_random_set	float	numeric	Column 'Morshed11_P_random_set' in negative_control_draws.csv
+results/negative_control_draws.csv	Morshed11_P_label_perm	float	numeric	Column 'Morshed11_P_label_perm' in negative_control_draws.csv
+results/negative_controls.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/negative_controls.csv	control	string	string or NA	Column 'control' in negative_controls.csv
+results/negative_controls.csv	gene_set_spec	string	string or NA	Column 'gene_set_spec' in negative_controls.csv
+results/negative_controls.csv	auc	float	[0, 1]	Area under the ROC curve
+results/negative_controls.csv	null_mean	float	numeric	Column 'null_mean' in negative_controls.csv
+results/negative_controls.csv	null_sd	float	numeric	Column 'null_sd' in negative_controls.csv
+results/negative_controls.csv	null_p95	float	numeric	Column 'null_p95' in negative_controls.csv
+results/negative_controls.csv	k_of_1000	integer	integer	Column 'k_of_1000' in negative_controls.csv
+results/negative_controls.csv	p	float	numeric	Statistical p value (p) in negative_controls.csv
+results/olar18_l2_cv.csv	C	float	{0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0}	Inverse L2 ridge regularization constant C evaluated in 5x5 repeated stratified CV
+results/olar18_l2_cv.csv	n_dev	integer	> 0	Number of training-side development tumours (GSE16581 + GSE43290 tumours, n=115)
+results/olar18_l2_cv.csv	n_repeats	integer	> 0	Number of repeated CV outer iterations (5)
+results/olar18_l2_cv.csv	n_folds	integer	> 0	Number of stratified CV folds per repeat (5)
+results/olar18_l2_cv.csv	mean_cv_auc	float	[0, 1]	Mean repeated stratified CV AUC using strict fold-internal per-cohort z-scoring
+results/olar18_l2_cv.csv	sd_cv_auc	float	>= 0	Standard deviation of fold AUCs across CV splits
+results/olar18_l2_cv.csv	selected	boolean	True / False	Whether regularization constant C was selected as CV-optimal
+results/olar18_l2_random18_control.csv	evaluation_set	string	string or NA	Column 'evaluation_set' in olar18_l2_random18_control.csv
+results/olar18_l2_random18_control.csv	n_shared_gene_pool	integer	integer	Column 'n_shared_gene_pool' in olar18_l2_random18_control.csv
+results/olar18_l2_random18_control.csv	n_draws	integer	integer	Column 'n_draws' in olar18_l2_random18_control.csv
+results/olar18_l2_random18_control.csv	C_reg	float	numeric	Column 'C_reg' in same_rule_l2_comparison.csv
+results/olar18_l2_random18_control.csv	olar18_l2_auc	float	numeric	Column 'olar18_l2_auc' in olar18_l2_random18_control.csv
+results/olar18_l2_random18_control.csv	random18_mean	float	numeric	Column 'random18_mean' in olar18_l2_random18_control.csv
+results/olar18_l2_random18_control.csv	random18_sd	float	numeric	Column 'random18_sd' in olar18_l2_random18_control.csv
+results/olar18_l2_random18_control.csv	random18_median	float	numeric	Column 'random18_median' in olar18_l2_random18_control.csv
+results/olar18_l2_random18_control.csv	random18_p95	float	numeric	Column 'random18_p95' in olar18_l2_random18_control.csv
+results/olar18_l2_random18_control.csv	olar18_percentile	float	numeric	Column 'olar18_percentile' in olar18_l2_random18_control.csv
+results/olar18_l2_random18_control.csv	k_exceed	integer	integer	Column 'k_exceed' in olar18_l2_random18_control.csv
+results/olar18_l2_random18_control.csv	empirical_p	float	numeric	Statistical p value (empirical_p) in olar18_l2_random18_control.csv
+results/overlap_stratified_delta.csv	stratum_split	string	string or NA	Column 'stratum_split' in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	analysis_type	categorical	single_model_matched_vs_unmatched or paired_difference_in_differences	Whether row compares a single model across strata or a paired model contrast (DD)
+results/overlap_stratified_delta.csv	comparison	string	string or NA	Column 'comparison' in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	n_matched	integer	integer	Column 'n_matched' in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	events_matched	integer	integer	Column 'events_matched' in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	delta_matched	float	numeric	Column 'delta_matched' in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	delta_matched_lo	float	numeric	Lower 95% confidence bound for delta_matched in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	delta_matched_hi	float	numeric	Upper 95% confidence bound for delta_matched in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	n_unmatched	integer	integer	Column 'n_unmatched' in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	events_unmatched	integer	integer	Column 'events_unmatched' in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	delta_unmatched	float	numeric	Column 'delta_unmatched' in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	delta_unmatched_lo	float	numeric	Lower 95% confidence bound for delta_unmatched in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	delta_unmatched_hi	float	numeric	Upper 95% confidence bound for delta_unmatched in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	dd_matched_minus_unmatched	float	numeric	Column 'dd_matched_minus_unmatched' in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	dd_lo	float	numeric	Lower 95% confidence bound for dd in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	dd_hi	float	numeric	Upper 95% confidence bound for dd in overlap_stratified_delta.csv
+results/overlap_stratified_delta.csv	dd_p_two_sided	float	numeric	Column 'dd_p_two_sided' in overlap_stratified_delta.csv
+results/paired_grade_auc.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/paired_grade_auc.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/paired_grade_auc.csv	n	integer	specimens	Number of analysed specimens
+results/paired_grade_auc.csv	comparison	string	string or NA	Column 'comparison' in paired_grade_auc.csv
+results/paired_grade_auc.csv	delta_auc	float	[-1, 1]	Paired difference in AUC (first minus second model)
+results/paired_grade_auc.csv	lo	float	numeric	Lower 95% bootstrap confidence bound
+results/paired_grade_auc.csv	hi	float	numeric	Upper 95% bootstrap confidence bound
+results/paired_grade_auc.csv	delong_se	float	>= 0	Exact nonparametric DeLong standard error for paired AUC difference
+results/paired_grade_auc.csv	delong_z	float	real	Exact DeLong z-statistic (delta_auc / delong_se)
+results/paired_grade_auc.csv	p_delong	float	[0, 1]	Two-sided exact DeLong p-value for paired AUC difference
+results/paired_grade_auc.csv	p_studentized_boot	float	[0, 1]	Two-sided studentized bootstrap p-value (B=2,000)
+results/paired_grade_auc.csv	p_bh_fdr	float	(0, 1]	Benjamini-Hochberg FDR-adjusted q value across all 15 contrasts
+results/paired_grade_auc.csv	p_by_fdr	float	(0, 1]	Benjamini-Yekutieli FDR-adjusted q value (valid under arbitrary dependence)
+results/paired_grade_auc.csv	p_maxT_corr15	float	[0, 1]	Correlation-preserving Westfall-Young maxT FWER-adjusted p-value across all 15 contrasts
+results/paired_grade_auc.csv	p_maxT_primary10	float	[0, 1] or NA	Correlation-preserving Westfall-Young maxT FWER-adjusted p-value across 10 non-overlapping primary contrasts (Baylor primary + UCSF)
+results/proliferation_controls.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/proliferation_controls.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/proliferation_controls.csv	n	integer	specimens	Number of analysed specimens
+results/proliferation_controls.csv	events	integer	events	Number of positive outcome events
+results/proliferation_controls.csv	prolif_control	string	string or NA	Column 'prolif_control' in proliferation_controls.csv
+results/proliferation_controls.csv	prolif_auc	float	numeric	Column 'prolif_auc' in proliferation_controls.csv
+results/proliferation_controls.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/proliferation_controls.csv	model_auc	float	numeric	Column 'model_auc' in proliferation_controls.csv
+results/proliferation_controls.csv	delta_model_minus_prolif	float	numeric	Column 'delta_model_minus_prolif' in proliferation_controls.csv
+results/proliferation_controls.csv	spearman_rho_with_prolif	float	numeric	Column 'spearman_rho_with_prolif' in proliferation_controls.csv
+results/proliferation_controls.csv	r_squared_with_prolif	float	numeric	Column 'r_squared_with_prolif' in proliferation_controls.csv
+results/proliferation_controls.csv	residualized_auc	float	numeric	Column 'residualized_auc' in proliferation_controls.csv
+results/proliferation_controls.csv	prolif_adjusted_or_per_sd	float	numeric	Column 'prolif_adjusted_or_per_sd' in proliferation_controls.csv
+results/proliferation_controls.csv	prolif_adjusted_or_lo	float	numeric	Lower 95% confidence bound for prolif_adjusted_or in proliferation_controls.csv
+results/proliferation_controls.csv	prolif_adjusted_or_hi	float	numeric	Upper 95% confidence bound for prolif_adjusted_or in proliferation_controls.csv
+results/proliferation_controls.csv	prolif_adjusted_p	float	numeric	Statistical p value (prolif_adjusted_p) in proliferation_controls.csv
+results/proliferation_controls.csv	nested_lrt_chi2	float	>= 0	Nested likelihood-ratio test chi-squared statistic adding signature to proliferation control
+results/proliferation_controls.csv	nested_lrt_p	float	[0, 1]	1-df chi-squared p-value for nested likelihood-ratio test
+results/proliferation_controls.csv	nested_combined_auc	float	[0, 1]	Apparent AUC of combined proliferation + signature logistic model
+results/proliferation_matched_nulls.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/proliferation_matched_nulls.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/proliferation_matched_nulls.csv	null_design	categorical	PROLIF30_50NN_clean_wor or PROLIF30_50bin_clean_wor	Clean without-replacement proliferation-correlation-matched random gene-set null design
+results/proliferation_matched_nulls.csv	gene_set_spec	string	string or NA	Column 'gene_set_spec' in proliferation_matched_nulls.csv
+results/proliferation_matched_nulls.csv	target_prolif_r	float	[-1, 1]	Observed Pearson correlation between target signature score and PROLIF30
+results/proliferation_matched_nulls.csv	null_prolif_r_mean	float	[-1, 1]	Mean achieved Pearson correlation between matched random null scores and PROLIF30
+results/proliferation_matched_nulls.csv	null_prolif_r_sd	float	>= 0	SD of achieved Pearson correlation between matched random null scores and PROLIF30
+results/proliferation_matched_nulls.csv	observed_auc	float	numeric	Column 'observed_auc' in proliferation_matched_nulls.csv
+results/proliferation_matched_nulls.csv	null_mean	float	numeric	Column 'null_mean' in proliferation_matched_nulls.csv
+results/proliferation_matched_nulls.csv	null_sd	float	numeric	Column 'null_sd' in proliferation_matched_nulls.csv
+results/proliferation_matched_nulls.csv	null_p95	float	numeric	Column 'null_p95' in proliferation_matched_nulls.csv
+results/proliferation_matched_nulls.csv	k_of_1000	integer	integer	Column 'k_of_1000' in proliferation_matched_nulls.csv
+results/proliferation_matched_nulls.csv	empirical_p	float	numeric	Statistical p value (empirical_p) in proliferation_matched_nulls.csv
+results/proliferation_matched_nulls.csv	PROLIF30_auc	float	numeric	Column 'PROLIF30_auc' in proliferation_matched_nulls.csv
+results/proliferation_matched_nulls.csv	MKI67_auc	float	numeric	Column 'MKI67_auc' in proliferation_matched_nulls.csv
+results/proliferation_residualized_delta.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/proliferation_residualized_delta.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/proliferation_residualized_delta.csv	n	integer	specimens	Number of analysed specimens
+results/proliferation_residualized_delta.csv	events	integer	events	Number of positive outcome events
+results/proliferation_residualized_delta.csv	prolif_control	string	string or NA	Column 'prolif_control' in proliferation_residualized_delta.csv
+results/proliferation_residualized_delta.csv	comparison	string	string or NA	Column 'comparison' in proliferation_residualized_delta.csv
+results/proliferation_residualized_delta.csv	raw_delta_auc	float	numeric	Column 'raw_delta_auc' in proliferation_residualized_delta.csv
+results/proliferation_residualized_delta.csv	resid_delta_auc	float	numeric	Column 'resid_delta_auc' in proliferation_residualized_delta.csv
+results/proliferation_residualized_delta.csv	resid_delta_lo	float	numeric	Lower 95% confidence bound for resid_delta in proliferation_residualized_delta.csv
+results/proliferation_residualized_delta.csv	resid_delta_hi	float	numeric	Upper 95% confidence bound for resid_delta in proliferation_residualized_delta.csv
+results/proliferation_residualized_delta.csv	resid_p_two_sided	float	numeric	Column 'resid_p_two_sided' in proliferation_residualized_delta.csv
+results/proliferation_residualized_delta.csv	attenuation_abs	float	numeric	Column 'attenuation_abs' in proliferation_residualized_delta.csv
+results/proliferation_residualized_delta.csv	attenuation_pct	float	numeric	Column 'attenuation_pct' in proliferation_residualized_delta.csv
+results/R_auxiliary_verification.csv	check_group	string	identifier	Logical verification group in R_auxiliary_verification.csv
+results/R_auxiliary_verification.csv	check_type	string	recomputed / tally	Distinguishes genuine independent Base-R statistical recomputations from metadata tallies
+results/R_auxiliary_verification.csv	metric	string	metric name	Verified statistical metric or metadata count name
+results/R_auxiliary_verification.csv	R_value	float	numeric	Value computed independently in pure Base R
+results/R_auxiliary_verification.csv	Python_value	float	numeric	Reference value computed by Python benchmark.py
+results/R_auxiliary_verification.csv	absolute_difference	float	>=0	Absolute numerical discrepancy |R_value - Python_value| (must be < 1e-6)
+results/R_fixed_ref_verification.csv	transfer_id	string	identifier	Deterministic calibration transfer pair identifier
+results/R_fixed_ref_verification.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/R_fixed_ref_verification.csv	normalization	string	within_cohort_z / fixed_ref_z	Standardization protocol applied to test cohort
+results/R_fixed_ref_verification.csv	metric	string	metric name	Verified statistical metric or metadata count name
+results/R_fixed_ref_verification.csv	R_value	float	numeric	Value computed independently in pure Base R
+results/R_fixed_ref_verification.csv	Python_value	float	numeric	Reference value computed by Python benchmark.py
+results/R_fixed_ref_verification.csv	absolute_difference	float	>=0	Absolute numerical discrepancy |R_value - Python_value| (must be < 1e-6)
+results/R_MPscore_models.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/R_MPscore_models.csv	n	integer	specimens	Number of analysed specimens
+results/R_MPscore_models.csv	OR	float	numeric	Column 'OR' in R_MPscore_models.csv
+results/R_MPscore_models.csv	lower	float	numeric	Column 'lower' in R_MPscore_models.csv
+results/R_MPscore_models.csv	upper	float	numeric	Column 'upper' in R_MPscore_models.csv
+results/R_MPscore_models.csv	p_value	float	numeric	Statistical p value (p_value) in R_MPscore_models.csv
+results/R_verification.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/R_verification.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/R_verification.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/R_verification.csv	metric	string	metric name	Verified statistical metric or metadata count name
+results/R_verification.csv	R_value	float	numeric	Value computed independently in pure Base R
+results/R_verification.csv	Python_value	float	numeric	Reference value computed by Python benchmark.py
+results/R_verification.csv	absolute_difference	float	>=0	Absolute numerical discrepancy |R_value - Python_value| (must be < 1e-6)
+results/rederived_grade_model.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/rederived_grade_model.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/rederived_grade_model.csv	n	integer	specimens	Number of analysed specimens
+results/rederived_grade_model.csv	high_grade	integer	specimens	Number of WHO grade 2/3 tumours
+results/rederived_grade_model.csv	olar18_refit_auc	float	numeric	Column 'olar18_refit_auc' in rederived_grade_model.csv
+results/rederived_grade_model.csv	lo	float	numeric	Lower 95% bootstrap confidence bound
+results/rederived_grade_model.csv	hi	float	numeric	Upper 95% bootstrap confidence bound
+results/reference_sensitivity.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/reference_sensitivity.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/reference_sensitivity.csv	variant	string	string or NA	Column 'variant' in reference_sensitivity.csv
+results/reference_sensitivity.csv	auc	float	[0, 1]	Area under the ROC curve
+results/reference_similarity.csv	gsm	string	GEO GSM accession	NCBI GEO specimen accession
+results/reference_similarity.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/reference_similarity.csv	own_site	string	string or NA	Column 'own_site' in reference_similarity.csv
+results/reference_similarity.csv	shared_genes	integer	integer	Column 'shared_genes' in reference_similarity.csv
+results/reference_similarity.csv	missing_ed4f_gene	string	string or NA	Column 'missing_ed4f_gene' in reference_similarity.csv
+results/reference_similarity.csv	ED4f_excel_row	integer	integer	Column 'ED4f_excel_row' in reference_similarity.csv
+results/reference_similarity.csv	reference_site	string	string or NA	Column 'reference_site' in reference_similarity.csv
+results/reference_similarity.csv	best_r	float	numeric	Column 'best_r' in reference_similarity.csv
+results/reference_similarity.csv	best_r_same_site_only	float	numeric	Column 'best_r_same_site_only' in reference_similarity.csv
+results/reference_similarity.csv	best_r_cross_site_only	float	numeric	Column 'best_r_cross_site_only' in reference_similarity.csv
+results/reference_similarity.csv	zcos_ED4f_excel_row	integer	integer	Column 'zcos_ED4f_excel_row' in reference_similarity.csv
+results/reference_similarity.csv	zcos_site	string	string or NA	Column 'zcos_site' in reference_similarity.csv
+results/reference_similarity.csv	zcos_best_r	float	numeric	Column 'zcos_best_r' in reference_similarity.csv
+results/reference_similarity.csv	zcos_second_r	float	numeric	Column 'zcos_second_r' in reference_similarity.csv
+results/reference_similarity.csv	zcos_margin	float	numeric	Column 'zcos_margin' in reference_similarity.csv
+results/reference_similarity_summary.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/reference_similarity_summary.csv	own_site	string	string or NA	Column 'own_site' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_specimens	integer	integer	Column 'n_specimens' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	shared_genes	integer	integer	Column 'shared_genes' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	missing_ed4f_gene	string	string or NA	Column 'missing_ed4f_gene' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_ed4f_own_site	integer	integer	Column 'n_ed4f_own_site' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_ed4f_other_sites	integer	integer	Column 'n_ed4f_other_sites' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	median_r_all	float	numeric	Column 'median_r_all' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	iqr_lo_all	float	numeric	Column 'iqr_lo_all' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	iqr_hi_all	float	numeric	Column 'iqr_hi_all' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_gt95_all	integer	integer	Column 'n_gt95_all' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_gt95_matched_own_site	integer	integer	Column 'n_gt95_matched_own_site' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_gt95_matched_other_site	integer	integer	Column 'n_gt95_matched_other_site' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	median_r_same_site_only	float	numeric	Column 'median_r_same_site_only' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_gt95_same_site_only	integer	integer	Column 'n_gt95_same_site_only' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	median_r_cross_site_only	float	numeric	Column 'median_r_cross_site_only' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_gt95_cross_site_only	integer	integer	Column 'n_gt95_cross_site_only' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	median_zcos_all	float	numeric	Column 'median_zcos_all' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_zcos_gt85_all	integer	integer	Column 'n_zcos_gt85_all' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_zcos_gt85_same_site	integer	integer	Column 'n_zcos_gt85_same_site' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_zcos_gt85_cross_site	integer	integer	Column 'n_zcos_gt85_cross_site' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	n_zcos_gt85_unique_ref_rows	integer	integer	Column 'n_zcos_gt85_unique_ref_rows' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	median_zcos_margin_gt85	float	numeric	Column 'median_zcos_margin_gt85' in reference_similarity_summary.csv
+results/reference_similarity_summary.csv	min_zcos_margin_gt85	float	>= 0	Minimum 1st-minus-2nd best z-cos margin among hits > 0.85
+results/reference_similarity_summary.csv	bg_same_site_2nd_median_zcos	float	[-1, 1]	Median 2nd-best same-site z-cos similarity across cohort
+results/reference_similarity_summary.csv	bg_cross_site_1st_median_zcos	float	[-1, 1]	Median 1st-best cross-site z-cos similarity across cohort
+results/reference_similarity_summary.csv	bg_cross_site_1st_max_zcos	float	[-1, 1]	Maximum 1st-best cross-site z-cos similarity across cohort
+results/same_rule_l2_comparison.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/same_rule_l2_comparison.csv	subset	string	all / primary / stratum	Specimen subset analysed
+results/same_rule_l2_comparison.csv	regularization_mode	categorical	fixed_C0.3 or per_panel_cv_optimal_C	Layer-2 ridge regularization setting (shared C=0.3 vs. per-panel 5x5 CV-optimal C)
+results/same_rule_l2_comparison.csv	n	integer	specimens	Number of analysed specimens
+results/same_rule_l2_comparison.csv	events	integer	events	Number of positive outcome events
+results/same_rule_l2_comparison.csv	olar18_C	float	> 0	Inverse L2 regularization constant C used for Olar18_L2
+results/same_rule_l2_comparison.csv	olar10_C	float	> 0	Inverse L2 regularization constant C used for Olar10_L2
+results/same_rule_l2_comparison.csv	olar8_C	float	> 0	Inverse L2 regularization constant C used for Olar8_undisc_L2
+results/same_rule_l2_comparison.csv	morshed9_C	float	> 0	Inverse L2 regularization constant C used for Morshed9_L2
+results/same_rule_l2_comparison.csv	olar18_l2_auc	float	numeric	Column 'olar18_l2_auc' in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	olar18_l2_lo	float	numeric	Lower 95% confidence bound for olar18_l2 in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	olar18_l2_hi	float	numeric	Upper 95% confidence bound for olar18_l2 in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	olar10_l2_auc	float	numeric	Column 'olar10_l2_auc' in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	olar10_l2_lo	float	numeric	Lower 95% confidence bound for olar10_l2 in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	olar10_l2_hi	float	numeric	Upper 95% confidence bound for olar10_l2 in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	olar8_undisc_l2_auc	float	[0, 1]	External WHO-grade AUC of 8-gene undisclosed-direction Olar L2 refit
+results/same_rule_l2_comparison.csv	olar8_undisc_l2_lo	float	[0, 1]	Lower 95% bootstrap CI bound for Olar8_undisc_L2 AUC
+results/same_rule_l2_comparison.csv	olar8_undisc_l2_hi	float	[0, 1]	Upper 95% bootstrap CI bound for Olar8_undisc_L2 AUC
+results/same_rule_l2_comparison.csv	morshed9_l2_auc	float	numeric	Column 'morshed9_l2_auc' in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	morshed9_l2_lo	float	numeric	Lower 95% confidence bound for morshed9_l2 in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	morshed9_l2_hi	float	numeric	Upper 95% confidence bound for morshed9_l2 in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	delta_morshed9_minus_olar18_l2	float	numeric	Column 'delta_morshed9_minus_olar18_l2' in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	delta_morshed9_minus_olar18_lo	float	numeric	Lower 95% confidence bound for delta_morshed9_minus_olar18 in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	delta_morshed9_minus_olar18_hi	float	numeric	Upper 95% confidence bound for delta_morshed9_minus_olar18 in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	p_morshed9_minus_olar18	float	numeric	Statistical p value (p_morshed9_minus_olar18) in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	delta_olar18_minus_olar10_l2	float	numeric	Column 'delta_olar18_minus_olar10_l2' in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	delta_olar18_minus_olar10_lo	float	numeric	Lower 95% confidence bound for delta_olar18_minus_olar10 in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	delta_olar18_minus_olar10_hi	float	numeric	Upper 95% confidence bound for delta_olar18_minus_olar10 in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	p_olar18_minus_olar10	float	numeric	Statistical p value (p_olar18_minus_olar10) in same_rule_l2_comparison.csv
+results/same_rule_l2_comparison.csv	delta_morshed9_minus_olar10_l2	float	[-1, 1]	Paired AUC difference Morshed9_L2 minus Olar10_L2
+results/same_rule_l2_comparison.csv	delta_morshed9_minus_olar10_lo	float	[-1, 1]	Lower 95% bootstrap CI bound for Morshed9_L2 - Olar10_L2
+results/same_rule_l2_comparison.csv	delta_morshed9_minus_olar10_hi	float	[-1, 1]	Upper 95% bootstrap CI bound for Morshed9_L2 - Olar10_L2
+results/same_rule_l2_comparison.csv	p_morshed9_minus_olar10	float	[0, 1]	Exact DeLong two-sided p-value for Morshed9_L2 - Olar10_L2
+results/score_fidelity.csv	model_type	string	string or NA	Column 'model_type' in score_fidelity.csv
+results/score_fidelity.csv	n_complete	integer	integer	Column 'n_complete' in score_fidelity.csv
+results/score_fidelity.csv	ridge_lambda	float	numeric	Column 'ridge_lambda' in score_fidelity.csv
+results/score_fidelity.csv	in_sample_r_squared	float	numeric	Column 'in_sample_r_squared' in score_fidelity.csv
+results/score_fidelity.csv	in_sample_spearman_rho	float	numeric	Column 'in_sample_spearman_rho' in score_fidelity.csv
+results/score_fidelity.csv	in_sample_residual_sd	float	numeric	Column 'in_sample_residual_sd' in score_fidelity.csv
+results/score_fidelity.csv	cv5_r_squared	float	numeric	Column 'cv5_r_squared' in score_fidelity.csv
+results/specimen_deletion_bounds.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/specimen_deletion_bounds.csv	removed_high_grade	integer	integer	Column 'removed_high_grade' in specimen_deletion_bounds.csv
+results/specimen_deletion_bounds.csv	removed_grade1	integer	integer	Column 'removed_grade1' in specimen_deletion_bounds.csv
+results/specimen_deletion_bounds.csv	lower	float	numeric	Column 'lower' in specimen_deletion_bounds.csv
+results/specimen_deletion_bounds.csv	upper	float	numeric	Column 'upper' in specimen_deletion_bounds.csv
+results/specimen_scores.csv	gsm	string	GEO GSM accession	NCBI GEO specimen accession
+results/specimen_scores.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/specimen_scores.csv	grade	integer	1 / 2 / 3	WHO histological grade
+results/specimen_scores.csv	y	integer	0 / 1	Binary outcome indicator (1 = WHO grade 2/3, 0 = WHO grade 1)
+results/specimen_scores.csv	set	string	string or NA	Column 'set' in specimen_scores.csv
+results/specimen_scores.csv	Olar18	float	numeric	Column 'Olar18' in specimen_scores.csv
+results/specimen_scores.csv	Morshed11_P	float	numeric	Column 'Morshed11_P' in specimen_scores.csv
+results/specimen_scores.csv	Morshed11_C	float	numeric	Column 'Morshed11_C' in specimen_scores.csv
+results/specimen_scores.csv	NatMed34	float	numeric	Column 'NatMed34' in specimen_scores.csv
+results/specimen_scores.csv	NatMed34_site_sensitivity	float	numeric	Column 'NatMed34_site_sensitivity' in specimen_scores.csv
+results/specimen_scores.csv	Olar18_L2	float	numeric	Column 'Olar18_L2' in specimen_scores.csv
+results/specimen_scores.csv	Olar18_L2_optC	float	real	Olar18 Layer-2 score at per-panel CV-optimal C (0.3)
+results/specimen_scores.csv	Olar10_L2	float	numeric	Column 'Olar10_L2' in specimen_scores.csv
+results/specimen_scores.csv	Olar10_L2_optC	float	real	Olar10 Layer-2 score at per-panel CV-optimal C (0.1)
+results/specimen_scores.csv	Olar8_undisc_L2	float	real	8-gene undisclosed-direction Olar Layer-2 score at C=0.3
+results/specimen_scores.csv	Olar8_undisc_L2_optC	float	real	Olar8_undisc Layer-2 score at per-panel CV-optimal C (0.01)
+results/specimen_scores.csv	Morshed9_L2	float	numeric	Column 'Morshed9_L2' in specimen_scores.csv
+results/specimen_scores.csv	Morshed9_L2_optC	float	real	Morshed9 Layer-2 score at per-panel CV-optimal C (0.03)
+results/specimen_scores.csv	Morshed9_L1	float	real	Equal-weight direction-only Layer-1 score restricted to the 9 training-shared Morshed genes
+results/specimen_scores.csv	p_Olar18	float	numeric	Calibrated high-grade probability from GSE16581 logistic calibrator for Olar18
+results/specimen_scores.csv	p_Morshed11_P	float	numeric	Calibrated high-grade probability from GSE16581 logistic calibrator for Morshed11_P
+results/specimen_scores.csv	p_Morshed11_C	float	numeric	Calibrated high-grade probability from GSE16581 logistic calibrator for Morshed11_C
+results/specimen_scores.csv	p_NatMed34	float	numeric	Calibrated high-grade probability from GSE16581 logistic calibrator for NatMed34
+results/training_side_checks.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/training_side_checks.csv	model	string	model_id	Evaluated risk score or classifier variant
+results/training_side_checks.csv	n	integer	specimens	Number of analysed specimens
+results/training_side_checks.csv	events	integer	events	Number of positive outcome events
+results/training_side_checks.csv	auc	float	[0, 1]	Area under the ROC curve
+results/zcos_sensitivity_and_background.csv	cohort	string	GEO accession	Evaluation or training GEO cohort identifier
+results/zcos_sensitivity_and_background.csv	zscore_pool	categorical	all_cohort_specimens or primary_145_only	Sample pool over which per-gene z-standardisation was computed prior to cosine similarity
+results/zcos_sensitivity_and_background.csv	threshold	float	(0, 1)	Gene-centered cosine similarity threshold evaluated (0.80, 0.85, 0.90)
+results/zcos_sensitivity_and_background.csv	n_specimens	integer	integer	Column 'n_specimens' in reference_similarity_summary.csv
+results/zcos_sensitivity_and_background.csv	n_hits	integer	>= 0	Total specimens exceeding z-cos threshold
+results/zcos_sensitivity_and_background.csv	n_same_site	integer	>= 0	Flagged hits whose top ED4f match belongs to the query cohort's own institution
+results/zcos_sensitivity_and_background.csv	n_cross_site	integer	>= 0	Flagged hits whose top ED4f match belongs to a different institution (cross-site false positives)
+results/zcos_sensitivity_and_background.csv	n_unique_ref_rows	integer	>= 0	Number of distinct ED4f reference rows matched among flagged hits
+results/zcos_sensitivity_and_background.csv	n_collisions	integer	>= 0	Number of duplicate ED4f reference row collisions (n_hits - n_unique_ref_rows)
+results/zcos_sensitivity_and_background.csv	median_margin	float	>= 0	Median 1st-minus-2nd best z-cos margin among flagged hits
+results/zcos_sensitivity_and_background.csv	min_margin	float	>= 0	Minimum 1st-minus-2nd best z-cos margin among flagged hits
+results/zcos_sensitivity_and_background.csv	bg_same_site_2nd_median	float	[-1, 1]	Median 2nd-best same-site z-cos similarity (non-identity same-site background)
+results/zcos_sensitivity_and_background.csv	bg_cross_site_1st_median	float	[-1, 1]	Median 1st-best cross-site z-cos similarity (non-identity cross-site background)
+input/expr/GSE136661_log2CPM_symbol.tsv.gz	gene_symbol	string	unique HGNC/Ensembl symbol (column 0)	Unique gene symbol identifier (row index); 3-entry 1-to-1 alias harmonisation applied at load time without modifying matrix
+input/expr/GSE136661_log2CPM_symbol.tsv.gz	<GSM_accession>	float	log2 expression (array / log2(CPM+1) / log2(TPM+1))	Harmonised log2-scale gene expression values indexed by GEO GSM specimen columns matching clinical_master.tsv
+input/expr/GSE16581_log2array_symbol.tsv.gz	gene_symbol	string	unique HGNC/Ensembl symbol (column 0)	Unique gene symbol identifier (row index); 3-entry 1-to-1 alias harmonisation applied at load time without modifying matrix
+input/expr/GSE16581_log2array_symbol.tsv.gz	<GSM_accession>	float	log2 expression (array / log2(CPM+1) / log2(TPM+1))	Harmonised log2-scale gene expression values indexed by GEO GSM specimen columns matching clinical_master.tsv
+input/expr/GSE183653_log2TPM_symbol.tsv.gz	gene_symbol	string	unique HGNC/Ensembl symbol (column 0)	Unique gene symbol identifier (row index); 3-entry 1-to-1 alias harmonisation applied at load time without modifying matrix
+input/expr/GSE183653_log2TPM_symbol.tsv.gz	<GSM_accession>	float	log2 expression (array / log2(CPM+1) / log2(TPM+1))	Harmonised log2-scale gene expression values indexed by GEO GSM specimen columns matching clinical_master.tsv
+input/expr/GSE43290_log2array_symbol.tsv.gz	gene_symbol	string	unique HGNC/Ensembl symbol (column 0)	Unique gene symbol identifier (row index); 3-entry 1-to-1 alias harmonisation applied at load time without modifying matrix
+input/expr/GSE43290_log2array_symbol.tsv.gz	<GSM_accession>	float	log2 expression (array / log2(CPM+1) / log2(TPM+1))	Harmonised log2-scale gene expression values indexed by GEO GSM specimen columns matching clinical_master.tsv
+input/expr/GSE9438_log2array_symbol.tsv.gz	gene_symbol	string	unique HGNC/Ensembl symbol (column 0)	Unique gene symbol identifier (row index); 3-entry 1-to-1 alias harmonisation applied at load time without modifying matrix
+input/expr/GSE9438_log2array_symbol.tsv.gz	<GSM_accession>	float	log2 expression (array / log2(CPM+1) / log2(TPM+1))	Harmonised log2-scale gene expression values indexed by GEO GSM specimen columns matching clinical_master.tsv
